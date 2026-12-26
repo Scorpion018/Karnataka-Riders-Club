@@ -9,7 +9,6 @@ const githubPages = process.env.GITHUB_PAGES === 'true';
 const base = githubPages ? '/Karnataka-Riders-Club/' : '/';
 const TYPES: Record<string, string> = {
   '.json': 'application/json',
-  '.json': 'application/json',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',

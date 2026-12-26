@@ -4,9 +4,9 @@ export type ImageVariant = 'thumb' | 'large' | 'original';
 
 /** Maps an uploaded image URL to its generated WebP variant. External URLs are returned unchanged. */
 export function variantUrl(src: string, variant: ImageVariant): string {
-  if (!src || variant === 'original' || !src.startsWith('/uploads/')) return src;
+  if (!src || !src.startsWith('/uploads/')) return src;
   const path = withBasePath(src);
-  if (/\/(thumbs|large)\//.test(path) || /\.gif$/i.test(path)) return path;
+  if (variant === 'original' || /\/(thumbs|large)\//.test(path) || /\.gif$/i.test(path)) return path;
   const slash = path.lastIndexOf('/');
   const name = path.slice(slash + 1).replace(/\.[^.]+$/, '');
   return `${path.slice(0, slash)}/${variant === 'thumb' ? 'thumbs' : 'large'}/${name}.webp`;
