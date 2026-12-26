@@ -100,6 +100,10 @@ Requires Node.js 24 or newer. Run `npm install` once.
 
 By default a local build uses `sheet-template/KRC-Website-Content.xlsx`. To build from your real sheet, copy `.env.example` to `.env` and set `GOOGLE_SHEET_ID` and `GOOGLE_SERVICE_ACCOUNT_FILE`; or set `SHEET_FILE=my-copy.xlsx` to build from a downloaded copy of the sheet.
 
+## GitHub Pages
+
+For this repository's project site (`https://scorpion018.github.io/Karnataka-Riders-Club/`), set `GITHUB_PAGES: 'true'` on the GitHub Actions job that runs `npm run build`. That configures the `/Karnataka-Riders-Club/` base path and writes a `404.html` fallback for direct visits to nested routes. Set `SITE_URL` to the full Pages URL for sitemap and share metadata. The existing deployment workflow targets Cloudflare Pages and is unchanged.
+
 Playwright uses the locally installed Google Chrome. Set `PW_CHANNEL=msedge` for Edge, or run `npm run e2e:install` and set `PW_CHANNEL=chromium` to use Playwright's own browser.
 
 ## Checking a build

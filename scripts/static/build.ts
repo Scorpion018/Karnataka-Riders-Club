@@ -4,7 +4,7 @@
  *   1. `vite build --mode static` has already written the React app to dist/static.
  *   2. The sheet is converted into validated, sanitized content (see transform.ts).
  *   3. That content is turned into the data files the pages load (data/*.json),
- *      plus robots.txt, sitemap.xml and the SEO-filled index.html.
+ *       plus robots.txt, sitemap.xml and the SEO-filled index.html (and a GitHub Pages fallback when enabled).
  *   4. Only the images the content references are copied next to them.
  *
  * Usage: npm run build   (see README)
@@ -273,7 +273,11 @@ async function main() {
   await writeFile(path.join(OUT, 'sitemap.xml'), sitemap(rides, achievementList));
   // index.html exists after `vite build`; `npm run dev` generates only the content, so it is skipped there.
   const indexFile = path.join(OUT, 'index.html');
-  if (existsSync(indexFile)) await writeFile(indexFile, seoHtml(await fs.readFile(indexFile, 'utf8'), settings));
+  if (existsSync(indexFile)) {
+    const html = seoHtml(await fs.readFile(indexFile, 'utf8'), settings);
+    await writeFile(indexFile, html);
+    if (process.env.GITHUB_PAGES === 'true') await writeFile(path.join(OUT, '404.html'), html);
+  }
   await writeFile(path.join(OUT, '_headers'), HEADERS);
 
   // Copy only the images the content uses (plus their thumbnail/large variants).

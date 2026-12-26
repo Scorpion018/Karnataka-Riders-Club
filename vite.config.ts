@@ -37,23 +37,13 @@ function generatedContent(): Plugin {
   };
 }
 
-function githubPagesFallback(): Plugin {
-  return {
-    name: 'github-pages-fallback',
-    closeBundle() {
-      const indexFile = path.join(siteDir, 'index.html');
-      if (githubPages && fs.existsSync(indexFile)) fs.copyFileSync(indexFile, path.join(siteDir, '404.html'));
-    },
-  };
-}
-
 export default defineConfig({
   base,
   root: 'client',
   publicDir: 'public',
   // Read VITE_* settings (e.g. VITE_ADMIN_URL) from the project-root .env.
   envDir: import.meta.dirname,
-  plugins: [react(), tailwindcss(), generatedContent(), githubPagesFallback()],
+  plugins: [react(), tailwindcss(), generatedContent()],
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, 'client/src') },
   },
