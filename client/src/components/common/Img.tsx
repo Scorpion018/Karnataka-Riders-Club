@@ -33,7 +33,8 @@ export function Img({ src, alt, variant = 'large', eager, responsive = false, cl
     );
   }
 
-  const url = stage === 0 ? variantUrl(src, variant) : withBasePath(src);
+  const originalUrl = withBasePath(src);
+  const url = stage === 0 ? variantUrl(src, variant) : originalUrl;
   const srcSet = stage === 0 && responsive ? srcSetFor(src) : undefined;
 
   return (
@@ -45,7 +46,7 @@ export function Img({ src, alt, variant = 'large', eager, responsive = false, cl
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       draggable={false}
-      onError={() => setStage((s) => (s === 0 && url !== src ? 1 : 2))}
+      onError={() => setStage((s) => (s === 0 && url !== originalUrl ? 1 : 2))}
       className={className}
       {...rest}
     />

@@ -102,7 +102,13 @@ By default a local build uses `sheet-template/KRC-Website-Content.xlsx`. To buil
 
 ## GitHub Pages
 
-For this repository's project site (`https://scorpion018.github.io/Karnataka-Riders-Club/`), set `GITHUB_PAGES: 'true'` on the GitHub Actions job that runs `npm run build`. That configures the `/Karnataka-Riders-Club/` base path and writes a `404.html` fallback for direct visits to nested routes. Set `SITE_URL` to the full Pages URL for sitemap and share metadata. The existing deployment workflow targets Cloudflare Pages and is unchanged.
+The `Deploy to GitHub Pages` workflow publishes this repository to `https://scorpion018.github.io/Karnataka-Riders-Club/` on pushes to `main`, on request, after the sheet's **Publish now** event, and every three hours when the sheet changes.
+
+1. In the repository, open **Settings > Pages** and select **GitHub Actions** as the build and deployment source.
+2. Add the `GOOGLE_SHEET_ID` variable and `GOOGLE_SERVICE_ACCOUNT_JSON` secret described above if the site should use the live Google Sheet; otherwise the sample workbook is used.
+3. Push to `main`, or run **Deploy to GitHub Pages** from the **Actions** tab.
+
+The workflow installs dependencies from the public npm registry, builds with the `/Karnataka-Riders-Club/` base path, and includes a `404.html` fallback for direct visits to nested routes. The existing Cloudflare deployment remains separate and unchanged.
 
 Playwright uses the locally installed Google Chrome. Set `PW_CHANNEL=msedge` for Edge, or run `npm run e2e:install` and set `PW_CHANNEL=chromium` to use Playwright's own browser.
 

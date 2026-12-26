@@ -1,0 +1,93 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [publish-website]
+  schedule:
+    - cron: '17 */3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      publish: ${{ steps.mark.outputs.publish }}
+    env:
+      GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      SITE_URL: https://scorpion018.github.io/Karnataka-Riders-Club
+      GITHUB_PAGES: 'true'
+      VITE_ADMIN_URL: ${{ vars.ADMIN_URL }}
+      CONTACT_PHONE: ${{ vars.CONTACT_PHONE }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      CONTACT_ADDRESS: ${{ vars.CONTACT_ADDRESS }}
+      CONTACT_WHATSAPP_URL: ${{ vars.CONTACT_WHATSAPP_URL }}
+      INSTAGRAM_HANDLE: ${{ vars.INSTAGRAM_HANDLE }}
+      YOUTUBE_URL: ${{ vars.YOUTUBE_URL }}
+      FACEBOOK_URL: ${{ vars.FACEBOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies from npmjs.org
+        run: npm ci --registry=https://registry.npmjs.org
+
+      - name: Check the sheet for changes
+        id: check
+        if: github.event_name == 'schedule'
+        run: npm run check
+
+      - name: Mark whether to publish
+        id: mark
+        if: github.event_name != 'schedule' || steps.check.outputs.changed != 'false'
+        run: echo "publish=true" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the image cache
+        if: steps.mark.outputs.publish == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .static-cache
+          key: github-pages-images-${{ github.run_id }}
+          restore-keys: github-pages-images-
+
+      - uses: actions/configure-pages@v5
+        if: steps.mark.outputs.publish == 'true'
+
+      - name: Build the website
+        if: steps.mark.outputs.publish == 'true'
+        run: npm run build
+
+      - name: Upload the Pages artifact
+        if: steps.mark.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/static
+
+  deploy:
+    if: needs.build.outputs.publish == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
