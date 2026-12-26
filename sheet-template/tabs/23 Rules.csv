@@ -1,0 +1,7 @@
+Setting,Value,Notes
+heading,CLUB RULES & REGULATIONS,Heading.
+subtitle,"Safety first, always. Every member agrees to these rules before joining a ride.",Subtitle.
+image,/uploads/samples/rules.jpg,Rules poster image.
+allowDownload,Yes,Yes lets visitors download the poster.
+showText,Yes,Yes shows the written rules.
+intro,"These sample rules demonstrate the rules section. Administrators can edit, reorder or replace them at any time.","Plain text. Blank line = new paragraph, ""## "" = heading, ""- "" = bullet, **bold**, *italic*, [link text](https://...)."

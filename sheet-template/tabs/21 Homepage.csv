@@ -1,0 +1,55 @@
+Setting,Value,Notes
+hero.autoplayMs,6000,Slideshow speed in milliseconds (2000-30000).
+leadership.enabled,Yes,Show the leadership section.
+leadership.heading,THE PEOPLE BEHIND THE RIDE,Heading.
+leadership.subtitle,"The riders who plan the routes, lead the pack and keep the community rolling. (Sample profiles)",Subtitle.
+birthdays.enabled,Yes,Show members whose birthdays fall in the current month.
+birthdays.heading,BIRTHDAYS THIS MONTH,Heading.
+birthdays.subtitle,"Celebrating our riders born this month. (Sample birthdays)",Subtitle.
+activeMembers.enabled,Yes,Show selected members from the Top 10 Active Members tab.
+activeMembers.heading,TOP 10 ACTIVE MEMBERS,Heading.
+activeMembers.subtitle,"The riders who keep showing up for the journey. (Sample selection; edit the Top 10 Active Members tab.)",Subtitle.
+contact.enabled,Yes,"Show the ""Stay connected"" section."
+contact.heading,STAY CONNECTED,Heading.
+contact.subtitle,"Join the conversation, watch our ride films and reach out to the team.",Subtitle.
+why.enabled,Yes,"Show the ""Why ride with us?"" section."
+why.heading,WHY RIDE WITH US?,Heading.
+why.intro,"More than miles — a riding family built on trust, discipline and adventure.",Intro line.
+why.description,"Karnataka Riders Club brings together riders of every experience level. Whether you are planning your first group ride or your hundredth tour, you will find structured rides, experienced coordinators and a community that looks out for each other.",Paragraph.
+why.image,/uploads/samples/scene-08.jpg,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+why.ctaText,Join The Community,Button text.
+why.ctaUrl,/join,Button link.
+stats.enabled,Yes,Show the numbers section.
+stats.heading,THE CLUB IN NUMBERS,Heading.
+stats.subtitle,Demo values are shown until real figures are entered by an administrator.,Subtitle.
+stats.isDemo,Yes,Yes marks the numbers as sample values.
+stats.riders.label,Total Riders,Label of the riders number.
+stats.riders.mode,Manual,"auto = count members, manual = use the value below."
+stats.riders.value,250,Used when mode is manual.
+stats.riders.suffix,+,e.g. +
+stats.rides.label,Total Rides,Label of the rides number.
+stats.rides.mode,Manual,"auto = count rides, manual = use the value below."
+stats.rides.value,120,Used when mode is manual.
+stats.rides.suffix,+,e.g. +
+stats.years.label,Years Of Experience,Label of the years number.
+stats.years.mode,Auto,"auto = years since the founding year, manual = use the value below."
+stats.years.value,10,Used when mode is manual.
+stats.years.suffix,+,e.g. +
+gallery.enabled,Yes,Show the homepage gallery.
+gallery.heading,MOMENTS FROM THE ROAD,Heading.
+gallery.subtitle,"A glimpse of the journeys, the people and the places.",Subtitle.
+gallery.continuous,Yes,Yes = continuously scrolling carousel.
+gallery.limit,12,How many photos to show (3-60).
+youtube.enabled,Yes,Show the YouTube section.
+youtube.heading,WATCH THE RIDE,Heading.
+youtube.url,https://www.youtube.com/watch?v=aqz-KE-bpKQ,YouTube video link.
+youtube.title,Sample Video — Replace From Admin,Video title.
+youtube.subtitle,Featured film,Video subtitle.
+youtube.description,"This is a placeholder video (Big Buck Bunny, © Blender Foundation, CC BY 3.0). Paste your club ride film link in Admin → YouTube Section.",Paragraph next to the video.
+collaborations.enabled,Yes,Show brand collaborations.
+collaborations.heading,BRAND COLLABORATIONS,Heading.
+collaborations.subtitle,"Brands we have partnered with for rides, launches and events. (Sample entries)",Subtitle.
+accessories.enabled,Yes,Show accessories partners.
+accessories.heading,ACCESSORIES PARTNERS,Heading.
+accessories.subtitle,Gear and accessories partners trusted by our riders. (Sample entries),Subtitle.
+rules.enabled,Yes,Show the rules section.

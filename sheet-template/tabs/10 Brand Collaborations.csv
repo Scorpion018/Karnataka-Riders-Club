@@ -1,0 +1,4 @@
+Name,Logo,Title,Subtitle,Description,Media Type,Image,YouTube Link,Link,Button Label,Published,Order,ID
+Sample Moto Brand,/uploads/samples/logo-01.png,Adventure Launch Ride,Sample collaboration,A demonstration collaboration card showing an image. Replace with a real partner brand from the admin dashboard.,Image,/uploads/samples/scene-09.jpg,,https://example.com,Visit Brand,Yes
+Sample Gear Co.,/uploads/samples/logo-02.png,Riding Gear Showcase,Sample collaboration with video,A demonstration collaboration card embedding a YouTube video.,Youtube,,https://www.youtube.com/watch?v=aqz-KE-bpKQ,https://example.com,Learn More,Yes
+Sample Tyre Works,/uploads/samples/logo-03.png,Monsoon Tyre Clinic,Sample collaboration,A demonstration collaboration about a rider safety workshop.,Image,/uploads/samples/scene-14.jpg,,https://example.com,Visit Brand,Yes

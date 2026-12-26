@@ -1,0 +1,190 @@
+Tab,Column,What to enter
+Members,,"Members directory (/members). Phone numbers stay private unless ""Show Phone"" is Yes."
+,Name (required),Full name.
+,Member ID,e.g. KRC-042.
+,Designation,e.g. Road Captain.
+,Short Intro,One line shown on the card.
+,About,Longer bio shown in the profile popup.
+,Photo,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Motorcycle,e.g. Royal Enfield Himalayan.
+,City,Home city.
+,Instagram,Handle or profile link.
+,Phone,Private unless Show Phone = Yes.
+,More Details,Extra details for the profile popup.
+,Date of Joining,Date the member joined (YYYY-MM-DD or DD/MM/YYYY).
+,Birthday,"Date of birth (YYYY-MM-DD or DD/MM/YYYY). The year is never shown publicly."
+,Featured,Yes or No. Featured members are highlighted.
+,Show Phone,Yes or No. Blank = No (private).
+,Show Instagram,Yes or No. Blank = Yes.
+,Show City,Yes or No. Blank = Yes.
+,Show Motorcycle,Yes or No. Blank = Yes.
+,Show Details,Yes or No. Blank = Yes.
+,Published,Yes or No. Blank = Yes. Set to No to hide the row from the website.
+,Order,Optional. Lower numbers appear first. Blank = the row position in this tab.
+,ID,Optional. Leave blank; only fill it if you need a fixed id.
+Leadership,,"Homepage ""The people behind the ride"" section."
+,Name (required),Full name.
+,Role (required),"e.g. Founder, President."
+,Description,One or two lines.
+,Photo,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Instagram,Handle or profile link.
+,Phone,Shown as a call button.
+,Published,Yes or No. Blank = Yes. Set to No to hide the row from the website.
+,Order,Optional. Lower numbers appear first. Blank = the row position in this tab.
+,ID,Optional. Leave blank; only fill it if you need a fixed id.
+Rides,,Rides & journeys (/rides). Each ride gets its own page unless it has an External Link.
+,Title (required),Ride name.
+,Slug,"Optional page address, e.g. nandi-hills-2026. Blank = made from the title."
+,Banner Image,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Date (required),Start date (YYYY-MM-DD or DD/MM/YYYY).
+,End Date,"Optional, for multi-day rides."
+,Location,Region or route name.
+,Start Point,Meeting point.
+,Destination,Where the ride ends.
+,Distance (km),Number only.
+,Short Description,Shown on the ride card.
+,Full Story,"Plain text. Blank line = new paragraph, ""## "" = heading, ""- "" = bullet, **bold**, *italic*, [link text](https://...)."
+,Status,"upcoming, ongoing, completed or cancelled."
+,External Link,"Optional. If set, the ride card links here instead of a ride page."
+,Featured,Yes or No. Featured rides are highlighted.
+,Published,Yes or No. Blank = Yes. Set to No to hide the row from the website.
+,Order,Optional. Lower numbers appear first. Blank = the row position in this tab.
+,ID,Optional. Leave blank; only fill it if you need a fixed id.
+Albums,,Photo albums used to group the Photos tab.
+,Album Name (required),Must match the Album column in the Photos tab.
+,Slug,Optional. Blank = made from the name.
+,Description,Short description.
+,Cover Image,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Published,Yes or No. Blank = Yes. Set to No to hide the row from the website.
+,Order,Optional. Lower numbers appear first. Blank = the row position in this tab.
+,ID,Optional. Leave blank; only fill it if you need a fixed id.
+Photos,,Gallery photos (/photos and the homepage gallery). One row can hold several images; each becomes its own photo.
+,Photo (required),One or more images separated by commas or new lines. Same formats as single images.
+,Caption,Short title.
+,Description,Optional longer text.
+,Album,Album name from the Albums tab. New names create a new album automatically.
+,Featured,Yes or No. Featured photos are shown on the homepage first.
+,Downloadable,Yes or No. Blank = Yes.
+,Published,Yes or No. Blank = Yes. Set to No to hide the row from the website.
+,Order,Optional. Lower numbers appear first. Blank = the row position in this tab.
+,ID,Optional. Leave blank; only fill it if you need a fixed id.
+Products,,Goodies / merchandise (/goodies). The button links to your external store.
+,Product Name (required),Product name.
+,Subtitle,Short line under the name.
+,Description,Product details.
+,Price,"Number only, e.g. 1499."
+,Image,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Status,"Available, Out of stock or Coming soon."
+,Category,e.g. Apparel.
+,Buy Link,Link to the store page (https://...).
+,Button Label,e.g. Buy now.
+,Published,Yes or No. Blank = Yes. Set to No to hide the row from the website.
+,Order,Optional. Lower numbers appear first. Blank = the row position in this tab.
+,ID,Optional. Leave blank; only fill it if you need a fixed id.
+Achievements,,Achievements & stories (/achievements). Each one gets its own page.
+,Title (required),Headline.
+,Slug,Optional page address. Blank = made from the title.
+,Subtitle,Short line under the title.
+,Date,YYYY-MM-DD or DD/MM/YYYY.
+,Cover Image,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Summary,Shown on the card.
+,Full Story,"Plain text. Blank line = new paragraph, ""## "" = heading, ""- "" = bullet, **bold**, *italic*, [link text](https://...)."
+,Photos,One or more images separated by commas or new lines. Same formats as single images.
+,YouTube Videos,"YouTube links (normal, youtu.be or Shorts), separated by commas or new lines."
+,Links,One per line: Label | https://link
+,Featured,Yes or No.
+,Published,Yes or No. Blank = Yes. Set to No to hide the row from the website.
+,Order,Optional. Lower numbers appear first. Blank = the row position in this tab.
+,ID,Optional. Leave blank; only fill it if you need a fixed id.
+Brand Collaborations,,"Homepage ""Brand collaborations"" carousel."
+,Name (required),Brand name.
+,Logo,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Title,Card heading.
+,Subtitle,Short line under the heading.
+,Description,Card text.
+,Media Type,image or youtube.
+,Image,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,YouTube Link,Used when Media Type is youtube.
+,Link,Button link (https://...).
+,Button Label,e.g. Visit website.
+,Published,Yes or No. Blank = Yes. Set to No to hide the row from the website.
+,Order,Optional. Lower numbers appear first. Blank = the row position in this tab.
+,ID,Optional. Leave blank; only fill it if you need a fixed id.
+Accessories Partners,,"Homepage ""Accessories partners"" section."
+,Name (required),Partner name.
+,Logo,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Title,Card heading.
+,Subtitle,Short line under the heading.
+,Description,Card text.
+,Media Type,image or youtube.
+,Image,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,YouTube Link,Used when Media Type is youtube.
+,Link,Button link (https://...).
+,Button Label,e.g. Visit website.
+,Published,Yes or No. Blank = Yes. Set to No to hide the row from the website.
+,Order,Optional. Lower numbers appear first. Blank = the row position in this tab.
+,ID,Optional. Leave blank; only fill it if you need a fixed id.
+Social Partners,,"Social media partners page (/partners). Phone numbers stay private unless ""Show Phone"" is Yes."
+,Name (required),Name or channel name.
+,Partner Type,"e.g. YouTuber, Photographer."
+,Designation,Optional title.
+,Short Intro,One line shown on the card.
+,About,Longer bio for the popup.
+,Photo,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Instagram,Handle or profile link.
+,Phone,Private unless Show Phone = Yes.
+,YouTube Channel,https:// link.
+,Website,https:// link.
+,More Details,Extra details.
+,Featured,Yes or No.
+,Show Phone,Yes or No. Blank = No (private).
+,Show Instagram,Yes or No. Blank = Yes.
+,Show Details,Yes or No. Blank = Yes.
+,Published,Yes or No. Blank = Yes. Set to No to hide the row from the website.
+,Order,Optional. Lower numbers appear first. Blank = the row position in this tab.
+,ID,Optional. Leave blank; only fill it if you need a fixed id.
+Hero Slides,,Big homepage slideshow at the top. Rows appear in this order.
+,Image,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Title,Large headline.
+,Subtitle,Small line above the headline.
+,Description,Paragraph under the headline.
+,Button Text,e.g. Explore rides.
+,Button Link,Site path like /rides or an https:// link.
+,Show,Yes or No. Blank = Yes.
+Banners,,Homepage promotional banners (up to 6).
+,Image,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Title,Headline.
+,Subtitle,Small line above the headline.
+,Description,Paragraph.
+,Button Text,Button label.
+,Button Link,Site path or https:// link.
+,Show,Yes or No. Blank = Yes.
+Contact Cards,,"Homepage ""Stay connected"" cards."
+,Type,"whatsapp, youtube, instagram, phone or custom."
+,Title,Card title.
+,Description,Card text.
+,Link or Phone,https:// link or a phone number.
+,Image,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+,Size,"large, wide, tall or small."
+,Show,Yes or No. Blank = Yes.
+Why Ride Benefits,,"Benefit cards in the homepage ""Why ride with us?"" section."
+,Title,Benefit title.
+,Description,Benefit text.
+Join Benefits,,Benefit cards on the Join page (/join).
+,Title,Benefit title.
+,Description,Benefit text.
+Rules Sections,,Rules & regulations sections (homepage rules section).
+,Title,Section title.
+,Content,"Plain text. Blank line = new paragraph, ""## "" = heading, ""- "" = bullet, **bold**, *italic*, [link text](https://...)."
+,Show,Yes or No. Blank = Yes.
+Navigation,,"Main menu links, in order."
+,Label,Menu text.
+,Link,Site path like /rides or an https:// link.
+,Show,Yes or No. Blank = Yes.
+Settings,Value,Site-wide settings. Only edit the Value column.
+Homepage,Value,Homepage section switches and headings. Only edit the Value column.
+Join Page,Value,Join community page (/join). Only edit the Value column.
+Rules,Value,"Rules & regulations settings. The sections are in the ""Rules Sections"" tab."
+Top 10 Active Members,,"Select up to 10 existing Members by Member ID; row order controls the display order."
+,Member ID,Must match a Member ID from the Members tab.
+,Show,Yes or No. Set to No to hide the member from the homepage section.

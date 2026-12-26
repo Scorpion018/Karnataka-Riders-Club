@@ -1,0 +1,51 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig, type Plugin } from 'vite';
+
+const siteDir = path.resolve(import.meta.dirname, 'dist/static');
+const TYPES: Record<string, string> = {
+  '.json': 'application/json',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain',
+};
+
+/** `npm run dev`: serves the generated /data, /uploads, robots.txt and sitemap.xml from dist/static. */
+function generatedContent(): Plugin {
+  return {
+    name: 'generated-content',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const url = decodeURIComponent((req.url ?? '').split('?')[0]!);
+        if (!/^\/(data|uploads)\//.test(url) && url !== '/robots.txt' && url !== '/sitemap.xml') return next();
+        const file = path.join(siteDir, url);
+        if (!file.startsWith(siteDir + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return next();
+        res.setHeader('Content-Type', TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream');
+        fs.createReadStream(file).pipe(res);
+      });
+    },
+  };
+}
+
+export default defineConfig({
+  root: 'client',
+  publicDir: 'public',
+  // Read VITE_* settings (e.g. VITE_ADMIN_URL) from the project-root .env.
+  envDir: import.meta.dirname,
+  plugins: [react(), tailwindcss(), generatedContent()],
+  resolve: {
+    alias: { '@': path.resolve(import.meta.dirname, 'client/src') },
+  },
+  server: { port: 5173 },
+  build: {
+    outDir: '../dist/static',
+    emptyOutDir: true,
+    chunkSizeWarningLimit: 1200,
+  },
+});

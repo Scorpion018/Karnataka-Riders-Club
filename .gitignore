@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+
+# Secrets and Google credentials
+.env
+.env.*
+!.env.example
+*service-account*.json
+
+# Build work folders
+.static-build/
+.static-cache/

@@ -1,0 +1,29 @@
+Karnataka Riders Club - website content
+
+"This Google Sheet is the admin panel of the website. Edit a tab and the website updates automatically (every hour, or right away with Website > Publish now)."
+
+How it works
+- Each tab is one part of the website. Row 1 holds the column names: do not rename or delete them.
+- Add a row to add an item. Delete a row to remove it. Drag rows to change the order (or use the Order column).
+- Set Published (or Show) to No to hide something without deleting it.
+- Yes/No columns have dropdowns. Blank Published/Show means Yes.
+"- Settings, Homepage, Join Page and Rules tabs: only change the Value column."
+
+Images
+"- Paste a Google Drive file link, a Google Form upload link, or any https:// image link."
+- Drive files must be shared with the website service account (share the Form upload folder with it once).
+- Columns that accept several images take one link per line or comma-separated.
+
+Google Forms
+"- Link a Form to this sheet, then rename its ""Form Responses"" tab to the tab name it feeds (e.g. Members)."
+"- Use the same question titles as the column names (e.g. Name, Photo, City). Extra columns like Timestamp are ignored."
+- Add Published / Featured columns at the right of a Form tab if you want to approve submissions first.
+
+"Long text (Full Story, Content, Privacy, Terms)"
+- Blank line = new paragraph.  ## Heading  ### Small heading  - bullet  1. numbered  **bold**  *italic*  [link text](https://...)
+
+Privacy
+- Member and partner phone numbers are never published unless Show Phone is Yes.
+- Keep this sheet private: share it only with the people who edit the website and the service account.
+
+"See the ""Column Guide"" tab for what every column means."

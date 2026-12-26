@@ -1,0 +1,19 @@
+Setting,Value,Notes
+title,Karnataka Riders Club,Small title.
+heading,JOIN THE RIDING FAMILY,Main heading.
+subtitle,"Open to every passionate, responsible rider.",Subtitle.
+intro,"Whether you ride a classic cruiser or a modern adventure tourer, there is a place for you here. Our community connects riders across Karnataka for safe group rides, meetups and adventures.",Intro paragraph.
+description,"Joining is simple — tap the button below to join our community group. Introduce yourself, share your motorcycle and riding experience, and you will be added to upcoming ride announcements.
+
+There is no account to create on this website.","Plain text. Blank line = new paragraph, ""## "" = heading, ""- "" = bullet, **bold**, *italic*, [link text](https://...)."
+banner,/uploads/samples/scene-04.jpg,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+bannerTitle,Ready To Ride With Us?,Banner title.
+bannerSubtitle,Tap to join the community group,Banner subtitle.
+bannerUrl,https://chat.whatsapp.com/,Banner link.
+ctaLabel,Join Community,Join button text.
+ctaUrl,https://chat.whatsapp.com/,Join button link (e.g. WhatsApp invite or Google Form).
+extraHtml,"### Before you join
+
+- Valid driving licence and motorcycle documents
+- Certified helmet and riding gear
+- Willingness to follow ride rules","Extra content at the bottom. Plain text. Blank line = new paragraph, ""## "" = heading, ""- "" = bullet, **bold**, *italic*, [link text](https://...)."

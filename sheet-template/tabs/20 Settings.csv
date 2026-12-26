@@ -1,0 +1,62 @@
+Setting,Value,Notes
+siteName,Karnataka Riders Club,Club name.
+shortName,KRC,"Short name, e.g. KRC."
+tagline,Ride Together. Ride Safe. Ride Karnataka.,Tagline under the logo.
+description,"A community of motorcycle enthusiasts exploring the roads, ghats and coastlines of Karnataka together — with safety, brotherhood and adventure at the heart of every ride.",Short description of the club.
+logo,,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+foundingYear,2015,Year the club started.
+contact.phone,+91 90000 00000,Public contact phone.
+contact.email,hello@example.com,Public contact email.
+contact.whatsapp,https://chat.whatsapp.com/,WhatsApp link (https://wa.me/... or group invite).
+contact.address,"Bengaluru, Karnataka, India (sample address)",Address or area.
+social.instagram,https://www.instagram.com/,Instagram link.
+social.youtube,https://www.youtube.com/,YouTube channel link.
+social.whatsapp,https://chat.whatsapp.com/,WhatsApp link.
+social.facebook,,Facebook link.
+clubCard.title,Karnataka Riders Club,Title of the club card in the header.
+clubCard.text,"Group rides, touring adventures and a riding family across Karnataka.",Text of the club card.
+clubCard.image,,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+pageImages.rides,/uploads/samples/scene-11.jpg,Header image of the Rides page.
+pageImages.members,/uploads/samples/scene-07.jpg,Header image of the Members page.
+pageImages.photos,/uploads/samples/scene-13.jpg,Header image of the Photos page.
+pageImages.achievements,/uploads/samples/scene-10.jpg,Header image of the Achievements page.
+pageImages.goodies,/uploads/samples/scene-08.jpg,Header image of the Goodies page.
+pageImages.partners,/uploads/samples/scene-12.jpg,Header image of the Partners page.
+pageImages.legal,/uploads/samples/scene-15.jpg,Header image of the Privacy and Terms pages.
+footer.about,"Karnataka Riders Club brings riders together for safe, organised and memorable journeys. All content currently shown is sample content.",Footer about text.
+footer.copyright,© Karnataka Riders Club. All rights reserved.,Copyright line.
+footer.privacyHtml,"## Privacy Policy
+
+This website does not offer public accounts. We only collect information that administrators choose to publish, such as member names and optional contact details shared with consent.
+
+### Member information
+
+Phone numbers and other personal details are displayed only when the member has agreed and an administrator has enabled visibility.
+
+### Cookies
+
+Visitors are not tracked. A strictly necessary session cookie is used only for administrator sign-in. Your theme preference is stored locally in your browser.
+
+### Contact
+
+For privacy requests, contact the club using the details in the footer.","Privacy policy page. Plain text. Blank line = new paragraph, ""## "" = heading, ""- "" = bullet, **bold**, *italic*, [link text](https://...)."
+footer.termsHtml,"## Terms and Conditions
+
+Content on this website is provided for information about club activities. Participation in rides is voluntary and subject to the club rules and regulations.
+
+### Rides and safety
+
+Riders are responsible for their own motorcycle, licence, insurance and protective gear, and must follow traffic laws at all times.
+
+### External links
+
+Merchandise and partner links lead to external websites. Purchases are handled entirely by those sellers.
+
+### Media
+
+Photos are shared for community purposes. Please contact the club to request removal of an image.","Terms & conditions page. Plain text. Blank line = new paragraph, ""## "" = heading, ""- "" = bullet, **bold**, *italic*, [link text](https://...)."
+seo.title,Karnataka Riders Club — Motorcycle Riding Community,Browser tab / Google title.
+seo.description,"Join Karnataka Riders Club for group rides, touring adventures, riding events and a passionate motorcycle community across Karnataka.",Google search description.
+seo.ogImage,/uploads/samples/scene-01.jpg,Image shown when the site is shared on WhatsApp etc.
+showSampleNotice,Yes,"Yes shows the ""sample content"" notice. Set to No once real content is in."
+galleryDownloads,Yes,Yes lets visitors download gallery photos.
