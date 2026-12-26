@@ -1,6 +1,7 @@
 import { useEffect, useState, type ImgHTMLAttributes } from 'react';
 import { cn } from '@/utils/format';
 import { srcSetFor, variantUrl, type ImageVariant } from '@/utils/media';
+import { withBasePath } from '@/utils/sitePath';
 import { LogoMark } from './LogoMark';
 
 interface ImgProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> {
@@ -32,7 +33,7 @@ export function Img({ src, alt, variant = 'large', eager, responsive = false, cl
     );
   }
 
-  const url = stage === 0 ? variantUrl(src, variant) : src;
+  const url = stage === 0 ? variantUrl(src, variant) : withBasePath(src);
   const srcSet = stage === 0 && responsive ? srcSetFor(src) : undefined;
 
   return (

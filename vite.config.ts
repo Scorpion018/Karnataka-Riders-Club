@@ -5,7 +5,10 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
 const siteDir = path.resolve(import.meta.dirname, 'dist/static');
+const githubPages = process.env.GITHUB_PAGES === 'true';
+const base = githubPages ? '/Karnataka-Riders-Club/' : '/';
 const TYPES: Record<string, string> = {
+  '.json': 'application/json',
   '.json': 'application/json',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -22,7 +25,9 @@ function generatedContent(): Plugin {
     name: 'generated-content',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const url = decodeURIComponent((req.url ?? '').split('?')[0]!);
+        const requestPath = decodeURIComponent((req.url ?? '').split('?')[0]!);
+        const basePath = base === '/' ? '' : base.slice(0, -1);
+        const url = basePath && requestPath.startsWith(`${basePath}/`) ? requestPath.slice(basePath.length) : requestPath;
         if (!/^\/(data|uploads)\//.test(url) && url !== '/robots.txt' && url !== '/sitemap.xml') return next();
         const file = path.join(siteDir, url);
         if (!file.startsWith(siteDir + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return next();
@@ -33,12 +38,23 @@ function generatedContent(): Plugin {
   };
 }
 
+function githubPagesFallback(): Plugin {
+  return {
+    name: 'github-pages-fallback',
+    closeBundle() {
+      const indexFile = path.join(siteDir, 'index.html');
+      if (githubPages && fs.existsSync(indexFile)) fs.copyFileSync(indexFile, path.join(siteDir, '404.html'));
+    },
+  };
+}
+
 export default defineConfig({
+  base,
   root: 'client',
   publicDir: 'public',
   // Read VITE_* settings (e.g. VITE_ADMIN_URL) from the project-root .env.
   envDir: import.meta.dirname,
-  plugins: [react(), tailwindcss(), generatedContent()],
+  plugins: [react(), tailwindcss(), generatedContent(), githubPagesFallback()],
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, 'client/src') },
   },

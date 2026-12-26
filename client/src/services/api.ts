@@ -1,3 +1,5 @@
+import { withBasePath } from '@/utils/sitePath';
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -11,7 +13,7 @@ export class ApiError extends Error {
 /** Maps an API-style path to its pre-built file, e.g. /api/rides/nandi -> /data/rides/nandi.json. */
 function dataUrl(url: string): string {
   const pathname = url.split('?')[0]!.slice('/api/'.length).replace(/\/+$/, '');
-  return `/data/${pathname}.json`;
+  return withBasePath(`/data/${pathname}.json`);
 }
 
 async function get<T>(url: string): Promise<T> {
