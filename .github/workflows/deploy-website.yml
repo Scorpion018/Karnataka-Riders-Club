@@ -1,8 +1,8 @@
-# Builds the static website from the Google Sheet and deploys it to Cloudflare Pages.
+# Builds the root-path static website from the Google Sheet and deploys it to Cloudflare Workers.
 #
 # Runs: every hour (only rebuilds when the sheet changed), on every push to main,
 # from the "Run workflow" button in the Actions tab, and from the sheet's
-# "Website > Publish now" menu (repository_dispatch). Setup: README > Free static hosting.
+# "Website > Publish now" menu (repository_dispatch).
 name: Deploy website
 
 on:
@@ -28,7 +28,7 @@ jobs:
     env:
       GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
       GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-      SITE_URL: ${{ vars.SITE_URL }}
+      SITE_URL: https://karnataka-riders-club.vishugowda2017.workers.dev
       VITE_ADMIN_URL: ${{ vars.ADMIN_URL }}
       CONTACT_PHONE: ${{ vars.CONTACT_PHONE }}
       CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
@@ -45,7 +45,8 @@ jobs:
           node-version: 24
           cache: npm
 
-      - run: npm ci
+      - name: Install dependencies from npmjs.org
+        run: npm ci --registry=https://registry.npmjs.org
 
       - name: Check the sheet for changes
         id: check
@@ -64,10 +65,11 @@ jobs:
         if: steps.check.outputs.changed != 'false'
         run: npm run build
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Workers
         if: steps.check.outputs.changed != 'false'
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist/static --project-name=${{ vars.CLOUDFLARE_PROJECT }} --branch=main --commit-dirty=true
+          wranglerVersion: '4'
+          command: deploy --config wrangler.jsonc

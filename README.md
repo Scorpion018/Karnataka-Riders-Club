@@ -2,22 +2,22 @@
 
 A premium, animated, fully static website for the Karnataka Riders Club: rides, members, photos, goodies, partners, achievements, dark/light themes and full mobile support.
 
-**Content is managed in a Google Sheet** (fed by your Google Forms) and the site is **hosted free on Cloudflare Pages**. There is no server and no database to pay for or maintain.
+**Content is managed in a Google Sheet** (fed by your Google Forms) and the static site is deployed to both GitHub Pages and Cloudflare Workers. There is no application server or database to maintain.
 
 ```
 Google Form ─┐
-             ├─> Google Sheet ──(GitHub Actions, hourly or "Publish now")──> build ──> Cloudflare Pages (free)
+             ├─> Google Sheet ──(GitHub Actions, scheduled or "Publish now")──> build ──> GitHub Pages + Cloudflare Workers
 You edit ────┘
 ```
 
 ## How it works
 
 1. Every tab in the Google Sheet is one part of the website (Members, Rides, Photos, Hero Slides, Settings, ...).
-2. A GitHub Actions workflow (`.github/workflows/deploy-website.yml`) checks the sheet every hour. When something changed, it:
-   - reads the sheet with a private Google service account (the sheet never has to be public),
-   - validates every row (bad rows are skipped and listed in the build summary) and sanitizes rich text,
-   - downloads Google Drive / Google Form images once and makes optimized versions,
-   - writes the pages' data as static files and uploads the site to Cloudflare Pages.
+2. GitHub Actions workflows check the sheet on a schedule and publish on pushes or "Publish now". They:
+   - read the sheet with a private Google service account (the sheet never has to be public),
+   - validate every row (bad rows are skipped and listed in the build summary) and sanitize rich text,
+   - download Google Drive / Google Form images once and make optimized versions,
+   - write the pages' data as static files and deploy a correctly based build to each host.
 3. Private data never leaves the build: phone numbers are published only when **Show Phone** is Yes, and hidden rows (**Published = No**) are not published at all.
 
 ## One-time setup (about 30 minutes)
@@ -36,22 +36,20 @@ You edit ────┘
 - Share the Google Sheet with the service account's email (it ends in `iam.gserviceaccount.com`) as **Viewer**.
 - If you use Google Forms with file uploads, also share the Form's upload folder in Google Drive with the same email (Viewer).
 
-**4. Create the Cloudflare Pages project.**
-- Sign up at [Cloudflare](https://dash.cloudflare.com/) (free).
-- Go to *Workers & Pages > Create > Pages > Upload assets* and create a project, e.g. `krc-website`. You can upload any small folder the first time; the workflow replaces it.
-- Create an API token: *My Profile > API Tokens > Create Token > Custom token*, with permission **Account > Cloudflare Pages > Edit**.
-- Copy your **Account ID** (shown on the Workers & Pages overview page).
+**4. Configure Cloudflare Workers.**
+- The workflow deploys the static site to the existing Worker `karnataka-riders-club` at `https://karnataka-riders-club.vishugowda2017.workers.dev`. Its name and static asset settings are in [wrangler.jsonc](./wrangler.jsonc).
+- Create an API token using Cloudflare's **Edit Cloudflare Workers** template, scoped to the account that owns this Worker.
+- Copy that account's **Account ID** from the Cloudflare dashboard.
+- This workflow replaces the deployment currently served by that Worker with this project's static website.
 
 **5. Add the settings to GitHub** under *Settings > Secrets and variables > Actions*.
 
 | Type | Name | Value |
 | --- | --- | --- |
 | Secret | `GOOGLE_SERVICE_ACCOUNT_JSON` | The whole contents of the service account `.json` file |
-| Secret | `CLOUDFLARE_API_TOKEN` | The token from step 4 |
-| Secret | `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID |
+| Secret | `CLOUDFLARE_API_TOKEN` | The Workers deployment token from step 4 |
+| Secret | `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID from step 4 |
 | Variable | `GOOGLE_SHEET_ID` | The sheet ID: the part of its URL between `/d/` and `/edit` |
-| Variable | `CLOUDFLARE_PROJECT` | The Pages project name, e.g. `krc-website` |
-| Variable | `SITE_URL` | The public address, e.g. `https://krc-website.pages.dev` (used in the sitemap and share previews) |
 | Variable | `ADMIN_URL` | Optional. Where the site's "Admin" links go, e.g. the Google Sheet URL. Leave unset to hide them. |
 | Variable | `CONTACT_PHONE`, `CONTACT_EMAIL`, `CONTACT_ADDRESS` | Optional public contact details |
 | Variable | `CONTACT_WHATSAPP_URL` | Optional WhatsApp link used for contact and social links |
@@ -60,7 +58,7 @@ You edit ────┘
 
 The same contact/social variables can be set in the local `.env` file. Non-empty environment values override the matching Settings tab values across the site; blanks fall back to the sheet. Scheduled builds detect changes to these variables and publish the update on the next check.
 
-**6. Publish.** Open the *Actions* tab, choose **Deploy website** and press **Run workflow**. The site is live on `https://<project>.pages.dev` in about 2-3 minutes. A custom domain can be added in Cloudflare Pages (*Custom domains*); only the domain itself costs money.
+**6. Publish.** Open the *Actions* tab, choose **Deploy website** and press **Run workflow**. The site is live at `https://karnataka-riders-club.vishugowda2017.workers.dev`.
 
 **7. Optional: a "Publish now" button inside the sheet.** Follow the instructions at the top of `sheet-template/publish-button.gs`. It adds a **Website > Publish now** menu and can publish automatically after every Form submission.
 
@@ -90,7 +88,7 @@ Requires Node.js 24 or newer. Run `npm install` once.
 | --- | --- |
 | `npm run dev` | Builds the content, then starts the website with live reload at http://localhost:5173 |
 | `npm run build` | Builds the finished website into `dist/static` |
-| `npm run preview` | Serves `dist/static` like Cloudflare Pages does, at http://localhost:4000 |
+| `npm run preview` | Serves `dist/static` like a static host does, at http://localhost:4000 |
 | `npm test` | Unit tests (Vitest, React Testing Library) |
 | `npm run typecheck` | TypeScript checks |
 | `npm run test:e2e` | Builds, then runs the browser tests (Playwright) |
@@ -102,13 +100,13 @@ By default a local build uses `sheet-template/KRC-Website-Content.xlsx`. To buil
 
 ## GitHub Pages
 
-The `Deploy to GitHub Pages` workflow publishes this repository to `https://scorpion018.github.io/Karnataka-Riders-Club/` on pushes to `main`, on request, after the sheet's **Publish now** event, and every three hours when the sheet changes.
+The `Deploy to GitHub Pages` workflow publishes this repository to `https://scorpion018.github.io/Karnataka-Riders-Club/` on pushes to `main`, on request, after the sheet's **Publish now** event, and every three hours when the sheet changes. It runs alongside the Cloudflare Workers deployment; each workflow builds for its host's URL base.
 
 1. In the repository, open **Settings > Pages** and select **GitHub Actions** as the build and deployment source.
 2. Add the `GOOGLE_SHEET_ID` variable and `GOOGLE_SERVICE_ACCOUNT_JSON` secret described above if the site should use the live Google Sheet; otherwise the sample workbook is used.
 3. Push to `main`, or run **Deploy to GitHub Pages** from the **Actions** tab.
 
-The workflow installs dependencies from the public npm registry, builds with the `/Karnataka-Riders-Club/` base path, and includes a `404.html` fallback for direct visits to nested routes. The existing Cloudflare deployment remains separate and unchanged.
+The workflow installs dependencies from the public npm registry, builds with the `/Karnataka-Riders-Club/` base path, and includes a `404.html` fallback for direct visits to nested routes.
 
 Playwright uses the locally installed Google Chrome. Set `PW_CHANNEL=msedge` for Edge, or run `npm run e2e:install` and set `PW_CHANNEL=chromium` to use Playwright's own browser.
 
@@ -118,8 +116,8 @@ The summary of each workflow run (and the output of `npm run build`) lists how m
 
 ## Free-tier limits
 
-- Cloudflare Pages Free: unlimited visitors and bandwidth; a deployment can hold up to 20,000 files of at most 25 MB each. The build resizes photos, so this fits thousands of photos.
-- GitHub Actions: unlimited for public repositories; 2,000 minutes a month for private ones. The hourly check uses roughly 750 minutes a month. To use less, change the `cron` line in the workflow to every 2 or 3 hours (`17 */3 * * *`).
+- The site is deployed as static assets, with generated image variants to reduce bandwidth and file sizes.
+- GitHub Actions: usage allowances depend on repository visibility. To reduce scheduled runs, adjust the `cron` expressions in both deployment workflow files.
 
 ## Project structure
 
