@@ -133,6 +133,11 @@ export interface MediaPartner extends BaseItem {
   ctaLabel: string;
 }
 
+export interface AccessoryPartner extends MediaPartner {
+  phone: string;
+  instagram: string;
+}
+
 export interface NavItem {
   id: string;
   label: string;
@@ -290,7 +295,7 @@ export interface HomepagePayload {
   birthdays: Member[];
   activeMembers: Member[];
   collaborations: MediaPartner[];
-  accessories: MediaPartner[];
+  accessories: AccessoryPartner[];
   gallery: Photo[];
   rules: Rules;
   stats: { riders: StatValue; rides: StatValue; years: StatValue };

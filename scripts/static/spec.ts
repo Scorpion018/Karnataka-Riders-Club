@@ -132,7 +132,7 @@ export const productStatusValues = {
   'coming soon': 'coming_soon',
 };
 
-const mediaPartnerColumns = (what: string): Column[] => [
+const mediaPartnerColumns = (what: string, contactColumns: Column[] = []): Column[] => [
   col('Name', 'name', 'text', `${what} name.`, { required: true }),
   col('Logo', 'logo', 'image', IMAGE_NOTE),
   col('Title', 'title', 'text', 'Card heading.'),
@@ -143,6 +143,7 @@ const mediaPartnerColumns = (what: string): Column[] => [
   col('YouTube Link', 'youtubeUrl', 'text', 'Used when Media Type is youtube.'),
   col('Link', 'url', 'text', 'Button link (https://...).'),
   col('Button Label', 'ctaLabel', 'text', 'e.g. Visit website.'),
+  ...contactColumns,
   published,
   order,
   idCol,
@@ -332,7 +333,10 @@ export const TABS: TabSpec[] = [
     collection: 'accessories',
     file: 'partners',
     idFrom: ['name'],
-    columns: mediaPartnerColumns('Partner'),
+    columns: mediaPartnerColumns('Partner', [
+      col('Phone', 'phone', 'text', 'Phone number shown as a call link.'),
+      col('Instagram', 'instagram', 'text', 'Instagram handle or profile link.'),
+    ]),
   },
   {
     kind: 'collection',

@@ -43,7 +43,7 @@ export function GalleryCarousel({ photos, continuous, onOpen }: GalleryCarouselP
         data-testid="gallery-carousel"
       >
         {photos.map((photo, index) => (
-          <SwiperSlide key={photo.id} className="!w-[220px] sm:!w-[320px] lg:!w-[380px]">
+          <SwiperSlide key={photo.id} className="!w-[190px] sm:!w-[320px] lg:!w-[380px]">
             <button
               type="button"
               onClick={() => onOpen(index)}

@@ -19,7 +19,7 @@ export function GallerySection({ head, photos, downloads }: { head: Homepage['ga
 
   return (
     <section className="section overflow-hidden bg-bg-soft" aria-labelledby="gallery-heading">
-      <div className="container-x mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="container-x mb-6 flex flex-col gap-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
         <div id="gallery-heading">
           <SectionHeading eyebrow="Gallery" title={head.heading || 'MOMENTS FROM THE ROAD'} subtitle={head.subtitle} align="left" />
         </div>

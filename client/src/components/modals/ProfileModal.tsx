@@ -42,13 +42,14 @@ export function ProfileModal({ profile, onClose }: { profile: ProfileDetails | n
     <Modal open={Boolean(profile)} onClose={onClose} title={profile?.name ?? 'Profile'} hideTitle size="lg">
       {profile && (
         <div>
-          <div className="relative h-36 overflow-hidden bg-linear-to-br from-brand-700 via-brand to-accent sm:h-44">
+          <div data-testid="profile-modal-banner" className="relative z-0 h-36 overflow-hidden bg-linear-to-br from-brand-700 via-brand to-accent sm:h-44">
             <div className="absolute inset-0 animate-drift bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_55%)]" />
             <div className="noise absolute inset-0" />
           </div>
-          <div className="-mt-20 px-6 pb-8 sm:px-10">
+          <div className="relative z-10 -mt-20 px-6 pb-8 sm:px-10">
             <motion.div
-              className="mx-auto h-40 w-40 rounded-full p-1 ring-gradient shadow-2xl sm:h-44 sm:w-44"
+              data-testid="profile-modal-avatar"
+              className="relative z-10 mx-auto h-40 w-40 rounded-full p-1 ring-gradient shadow-2xl sm:h-44 sm:w-44"
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: 'spring', damping: 18, stiffness: 220, delay: 0.1 }}

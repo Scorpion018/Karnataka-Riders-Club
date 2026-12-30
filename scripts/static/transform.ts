@@ -48,7 +48,7 @@ const COLLECTION_SCHEMAS: Record<CollectionName, z.ZodType> = {
   achievements: S.achievementSchema,
   leadership: S.leaderSchema,
   collaborations: S.mediaPartnerSchema,
-  accessories: S.mediaPartnerSchema,
+  accessories: S.accessoryPartnerSchema,
   'social-partners': S.socialPartnerSchema,
 };
 

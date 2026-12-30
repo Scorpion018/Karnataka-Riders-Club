@@ -21,7 +21,7 @@ function PhotoTile({ photo, masonry, onOpen, downloadUrl, index }: { photo: Phot
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: (index % PAGE_SIZE) * 0.03 }}
-      className={cn('group relative overflow-hidden rounded-3xl bg-surface-2', masonry ? 'mb-5 break-inside-avoid' : 'aspect-square')}
+      className={cn('group relative overflow-hidden rounded-3xl bg-surface-2', masonry ? 'mb-3 break-inside-avoid sm:mb-5' : 'aspect-square')}
     >
       <button type="button" onClick={onOpen} className="block h-full w-full" aria-label={`View ${photo.caption || 'photo'} full screen`}>
         <Img
@@ -128,12 +128,15 @@ export function PhotosPage() {
         </div>
       </div>
 
-      <div className="container-x py-12 lg:py-16">
+      <div className="container-x py-8 sm:py-12 lg:py-16">
         {!data && !error && <CardGridSkeleton count={9} itemClassName="aspect-square h-auto" />}
         {error && !data && <ErrorState message={error.message} onRetry={reload} />}
         {data && photos.length === 0 && <EmptyState title="No photos yet" message="Photos will appear here once they are uploaded." />}
         {shown.length > 0 && (
-          <div className={masonry ? 'columns-1 gap-5 sm:columns-2 lg:columns-3' : 'grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4'}>
+          <div
+            data-testid="photo-gallery-grid"
+            className={masonry ? 'columns-2 gap-3 sm:columns-2 sm:gap-5 lg:columns-3' : 'grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4'}
+          >
             {shown.map((photo, i) => (
               <PhotoTile key={photo.id} photo={photo} masonry={masonry} index={i} onOpen={() => setIndex(i)} downloadUrl={downloadFor(photo)} />
             ))}

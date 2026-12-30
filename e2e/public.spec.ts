@@ -108,6 +108,29 @@ test.describe('public website', () => {
     }
   });
 
+  test('meet the members appears as a permanent banner instead of a hero slide', async ({ page }) => {
+    await page.goto('/');
+
+    const hero = page.locator('section[aria-label="Featured highlights"]');
+    const banners = page.locator('section[aria-label="Featured banners"]');
+    await expect(hero.getByRole('heading', { name: 'Brotherhood On Two Wheels' })).toHaveCount(0);
+    await expect(banners.getByRole('heading', { name: 'Brotherhood On Two Wheels' })).toBeVisible();
+    await expect(banners.getByRole('link', { name: 'Meet The Members' })).toHaveAttribute('href', '/members');
+    const [heroBox, bannersBox] = await Promise.all([hero.boundingBox(), banners.boundingBox()]);
+    expect(bannersBox?.y).toBeGreaterThanOrEqual((heroBox?.y ?? 0) + (heroBox?.height ?? 0));
+  });
+
+  test('accessories partners show a logo, description and no old product-image card', async ({ page }) => {
+    await page.goto('/');
+
+    const section = page.locator('section[aria-labelledby="accessories-heading"]');
+    const card = section.locator('article').filter({ hasText: 'Sample Helmets' });
+    await expect(card.getByRole('heading', { name: 'Sample Helmets' })).toBeVisible();
+    await expect(card.getByRole('img', { name: 'Sample Helmets logo' })).toBeVisible();
+    await expect(card).toContainText('Demonstration partner offering certified full-face and modular helmets.');
+    await expect(card.getByText('Certified Helmets')).toHaveCount(0);
+  });
+
   test('theme toggle switches dark and light mode and persists', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/');
@@ -143,15 +166,39 @@ test.describe('public website', () => {
   });
 
   test('members page searches and opens a profile popup', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/members');
+    const firstCard = page.getByRole('button', { name: /Sample Rider 01/ });
+    const secondCard = page.getByRole('button', { name: /Sample Rider 02/ });
+    const [firstBox, secondBox] = await Promise.all([firstCard.boundingBox(), secondCard.boundingBox()]);
+    expect(firstBox?.width).toBeLessThan(190);
+    expect(secondBox?.x).toBeGreaterThan(firstBox?.x ?? 0);
+    expect(Math.abs((firstBox?.y ?? 0) - (secondBox?.y ?? 0))).toBeLessThan(5);
+
     await page.getByLabel('Search members by name, city or motorcycle').fill('Sample Rider 03');
     const card = page.getByRole('button', { name: /Sample Rider 03/ }).first();
     await card.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('Sample Rider 03');
+    await expect(dialog.getByTestId('profile-modal-banner')).toHaveCSS('z-index', '0');
+    await expect(dialog.getByTestId('profile-modal-avatar')).toHaveCSS('z-index', '10');
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+  });
+
+  test('phone photo gallery uses compact two-column tiles in both layouts', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/photos');
+
+    const gallery = page.getByTestId('photo-gallery-grid');
+    const firstTile = page.locator('figure').first();
+    await expect(firstTile).toBeVisible();
+    expect(await gallery.evaluate((element) => getComputedStyle(element).columnCount)).toBe('2');
+    expect((await firstTile.boundingBox())?.width).toBeLessThan(190);
+
+    await page.getByRole('button', { name: 'Grid layout' }).click();
+    expect(await gallery.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length)).toBe(2);
   });
 
   test('goodies link out to the external store', async ({ page }) => {

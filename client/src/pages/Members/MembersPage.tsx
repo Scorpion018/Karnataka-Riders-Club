@@ -80,12 +80,12 @@ export function MembersPage() {
         </div>
       </PageHero>
 
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-8 sm:py-16 lg:py-20">
         {!data && !error && <CardGridSkeleton count={8} className="lg:grid-cols-4" itemClassName="h-96" />}
         {error && !data && <ErrorState message={error.message} onRetry={reload} />}
         {data && members.length === 0 && <EmptyState title="No members found" message={query ? `Nothing matches “${query}”.` : 'Members will appear here soon.'} />}
         {members.length > 0 && (
-          <Stagger key={deferred} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <Stagger key={deferred} className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {members.map((member) => (
               <StaggerItem key={member.id}>
                 <ProfileCard
@@ -94,6 +94,7 @@ export function MembersPage() {
                   subtitle={member.designation}
                   text={member.intro}
                   featured={member.featured}
+                  compactOnMobile
                   onClick={() => setSelected(member)}
                 />
               </StaggerItem>

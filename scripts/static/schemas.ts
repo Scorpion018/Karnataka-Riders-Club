@@ -194,6 +194,11 @@ export const mediaPartnerSchema = z.object({
   ctaLabel: text(40),
 });
 
+export const accessoryPartnerSchema = mediaPartnerSchema.extend({
+  phone,
+  instagram: text(300),
+});
+
 /* ------------------------------ Documents ------------------------------ */
 
 const navItem = z.object({
@@ -393,6 +398,7 @@ export type Album = z.infer<typeof albumSchema>;
 export type Product = z.infer<typeof productSchema>;
 export type Achievement = z.infer<typeof achievementSchema>;
 export type MediaPartner = z.infer<typeof mediaPartnerSchema>;
+export type AccessoryPartner = z.infer<typeof accessoryPartnerSchema>;
 export type Settings = z.infer<typeof settingsSchema>;
 export type Homepage = z.infer<typeof homepageSchema>;
 export type Community = z.infer<typeof communitySchema>;
