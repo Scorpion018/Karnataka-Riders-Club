@@ -336,6 +336,8 @@ export const TABS: TabSpec[] = [
     columns: mediaPartnerColumns('Partner', [
       col('Phone', 'phone', 'text', 'Phone number shown as a call link.'),
       col('Instagram', 'instagram', 'text', 'Instagram handle or profile link.'),
+      col('Location', 'location', 'text', 'Partner address shown on the card.'),
+      col('Location Link', 'locationUrl', 'text', 'Google Maps or other map link.'),
     ]),
   },
   {
@@ -556,7 +558,7 @@ export const TABS: TabSpec[] = [
       { path: 'stats.rides.suffix', type: 'text', note: 'e.g. +' },
       { path: 'stats.years.label', type: 'text', note: 'Label of the years number.' },
       { path: 'stats.years.mode', type: 'enum', note: 'auto = years since the founding year, manual = use the value below.', values: { auto: 'auto', manual: 'manual' } },
-      { path: 'stats.years.value', type: 'int', note: 'Used when mode is manual.' },
+      { path: 'stats.years.value', type: 'number', note: 'Used when mode is manual; decimals are allowed.' },
       { path: 'stats.years.suffix', type: 'text', note: 'e.g. +' },
       { path: 'gallery.enabled', type: 'bool', note: 'Show the homepage gallery.' },
       { path: 'gallery.heading', type: 'text', note: 'Heading.' },

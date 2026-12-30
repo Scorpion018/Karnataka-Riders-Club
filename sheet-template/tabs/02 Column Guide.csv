@@ -123,6 +123,8 @@ Accessories Partners,,"Homepage ""Accessories partners"" section."
 ,Button Label,e.g. Visit website.
 ,Phone,Phone number shown as a call link.
 ,Instagram,Instagram handle or profile link.
+,Location,Partner address shown on the card.
+,Location Link,Google Maps or other map link.
 ,Published,Yes or No. Blank = Yes. Set to No to hide the row from the website.
 ,Order,Optional. Lower numbers appear first. Blank = the row position in this tab.
 ,ID,Optional. Leave blank; only fill it if you need a fixed id.

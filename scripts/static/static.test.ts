@@ -6,6 +6,7 @@ import { promisify } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { driveFileId } from './images.js';
 import { htmlToText, textToHtml } from './richtext.js';
+import { isMediaUrl } from './sanitize.js';
 import { contentHash } from './sources.js';
 import { buildXlsx, parseCsv, readTabsFolder, toCsv, TEMPLATE_DIR, writeTabsFolder } from './template.js';
 import { parseDate } from './transform.js';
@@ -59,6 +60,11 @@ describe('rich text cells', () => {
 });
 
 describe('cell parsing', () => {
+  it('allows root public image assets without allowing traversal paths', () => {
+    expect(isMediaUrl('/bikebuddies.jpeg')).toBe(true);
+    expect(isMediaUrl('/../private.jpeg')).toBe(false);
+  });
+
   it('reads Indian (DMY) dates, ISO dates and sheet serial numbers', () => {
     expect(parseDate('05/03/2026')).toBe('2026-03-05');
     expect(parseDate('05/03/2026', 'MDY')).toBe('2026-05-03');

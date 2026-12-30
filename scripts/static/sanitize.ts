@@ -1,6 +1,11 @@
 import sanitizeHtml from 'sanitize-html';
 
 const PHONE = /^\+?[0-9 ()-]{5,20}$/;
+const ROOT_PUBLIC_IMAGE = /^\/[A-Za-z0-9_-]+\.(?:jpe?g|png|webp|gif|avif)$/i;
+
+export function isPublicImagePath(value: string): boolean {
+  return ROOT_PUBLIC_IMAGE.test(value);
+}
 
 export function isExternalUrl(href: string | undefined): boolean {
   return Boolean(href && /^https?:\/\//i.test(href));
@@ -28,7 +33,7 @@ export function isPhone(value: string): boolean {
 
 export function isMediaUrl(value: string): boolean {
   if (!value) return true;
-  if (value === '/logo.jpg') return true;
+  if (isPublicImagePath(value)) return true;
   if (value.startsWith('/uploads/')) {
     return /^\/uploads\/[A-Za-z0-9/_.-]+$/.test(value) && !value.includes('..');
   }

@@ -22,19 +22,19 @@ why.ctaText,Join The Community,Button text.
 why.ctaUrl,/join,Button link.
 stats.enabled,Yes,Show the numbers section.
 stats.heading,THE CLUB IN NUMBERS,Heading.
-stats.subtitle,Demo values are shown until real figures are entered by an administrator.,Subtitle.
-stats.isDemo,Yes,Yes marks the numbers as sample values.
+stats.subtitle,,Subtitle.
+stats.isDemo,No,Yes marks the numbers as sample values.
 stats.riders.label,Total Riders,Label of the riders number.
 stats.riders.mode,Manual,"auto = count members, manual = use the value below."
-stats.riders.value,250,Used when mode is manual.
-stats.riders.suffix,+,e.g. +
+stats.riders.value,115,Used when mode is manual.
+stats.riders.suffix,,e.g. +
 stats.rides.label,Total Rides,Label of the rides number.
 stats.rides.mode,Manual,"auto = count rides, manual = use the value below."
-stats.rides.value,120,Used when mode is manual.
-stats.rides.suffix,+,e.g. +
+stats.rides.value,43,Used when mode is manual.
+stats.rides.suffix,,e.g. +
 stats.years.label,Years Of Experience,Label of the years number.
-stats.years.mode,Auto,"auto = years since the founding year, manual = use the value below."
-stats.years.value,10,Used when mode is manual.
+stats.years.mode,Manual,"auto = years since the founding year, manual = use the value below."
+stats.years.value,2.5,"Used when mode is manual; decimals are allowed."
 stats.years.suffix,+,e.g. +
 gallery.enabled,Yes,Show the homepage gallery.
 gallery.heading,MOMENTS FROM THE ROAD,Heading.

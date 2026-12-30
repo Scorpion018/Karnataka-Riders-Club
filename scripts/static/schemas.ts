@@ -197,6 +197,8 @@ export const mediaPartnerSchema = z.object({
 export const accessoryPartnerSchema = mediaPartnerSchema.extend({
   phone,
   instagram: text(300),
+  location: text(500),
+  locationUrl: safeUrl,
 });
 
 /* ------------------------------ Documents ------------------------------ */
@@ -299,7 +301,7 @@ const stat = z
   .object({
     label: text(60),
     mode: z.enum(['auto', 'manual']).default('auto'),
-    value: z.number().int().min(0).max(10_000_000).default(0),
+    value: z.number().min(0).max(10_000_000).default(0),
     suffix: text(6),
   })
   .prefault({});

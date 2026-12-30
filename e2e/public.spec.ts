@@ -120,15 +120,58 @@ test.describe('public website', () => {
     expect(bannersBox?.y).toBeGreaterThanOrEqual((heroBox?.y ?? 0) + (heroBox?.height ?? 0));
   });
 
-  test('accessories partners show a logo, description and no old product-image card', async ({ page }) => {
+  test('accessories partners show Bike Buddies and all four contact links', async ({ page }) => {
     await page.goto('/');
 
     const section = page.locator('section[aria-labelledby="accessories-heading"]');
-    const card = section.locator('article').filter({ hasText: 'Sample Helmets' });
-    await expect(card.getByRole('heading', { name: 'Sample Helmets' })).toBeVisible();
-    await expect(card.getByRole('img', { name: 'Sample Helmets logo' })).toBeVisible();
-    await expect(card).toContainText('Demonstration partner offering certified full-face and modular helmets.');
-    await expect(card.getByText('Certified Helmets')).toHaveCount(0);
+    const card = section.locator('article');
+    await expect(card).toHaveCount(1);
+    await expect(card.getByRole('heading', { name: 'Bike Buddies' })).toBeVisible();
+    await expect(card.getByRole('img', { name: 'Bike Buddies logo' })).toBeVisible();
+    await expect(card).toContainText('Premium bike accessories');
+    await expect(card.getByRole('link', { name: 'WhatsApp Bike Buddies' })).toHaveAttribute('href', 'https://wa.me/919591646569');
+    await expect(card.getByRole('link', { name: /Call Bike Buddies/ })).toHaveAttribute('href', 'tel:+919591646569');
+    await expect(card.getByRole('link', { name: 'Instagram for Bike Buddies' })).toHaveAttribute(
+      'href',
+      'https://www.instagram.com/bikebuddiestd/?hl=en',
+    );
+    await expect(card.getByRole('link', { name: 'Location for Bike Buddies' })).toHaveAttribute('href', 'https://maps.app.goo.gl/RGq7YrvbEC7P8pRs7');
+  });
+
+  test('club stats show the supplied rider, ride and experience figures', async ({ page }) => {
+    await page.goto('/');
+
+    const stats = page.locator('section[aria-labelledby="stats-heading"]');
+    await stats.scrollIntoViewIfNeeded();
+    await expect(stats.getByLabel('115')).toHaveText('115');
+    await expect(stats.getByLabel('43')).toHaveText('43');
+    await expect(stats.getByLabel('2.5+')).toHaveText('2.5+');
+    await expect(stats.getByText('Demonstration figures')).toHaveCount(0);
+  });
+
+  test('social partners show two compact cards per row on phones', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/partners');
+
+    const first = page.getByRole('button', { name: /Sample Moto Vlogger/ });
+    const second = page.getByRole('button', { name: /Sample Travel Creator/ });
+    const [firstBox, secondBox] = await Promise.all([first.boundingBox(), second.boundingBox()]);
+    expect(firstBox?.width).toBeLessThan(190);
+    expect(Math.abs((firstBox?.y ?? 0) - (secondBox?.y ?? 0))).toBeLessThan(5);
+    expect(secondBox?.x).toBeGreaterThan(firstBox?.x ?? 0);
+  });
+
+  test('footer get in touch uses the club contact details', async ({ page }) => {
+    await page.goto('/');
+
+    const footer = page.locator('footer');
+    await expect(footer.getByRole('link', { name: '+91 94821 13748' })).toHaveAttribute('href', 'tel:+919482113748');
+    await expect(footer.getByRole('link', { name: 'WhatsApp Community' })).toHaveAttribute('href', 'https://wa.me/message/PFBKB7NMVMGQO1');
+    await expect(footer.getByRole('link', { name: 'karnatakaridersclub2024@gmail.com' })).toHaveAttribute(
+      'href',
+      'mailto:karnatakaridersclub2024@gmail.com',
+    );
+    await expect(footer).toContainText('Bengaluru, Karnataka, India');
   });
 
   test('theme toggle switches dark and light mode and persists', async ({ page }) => {

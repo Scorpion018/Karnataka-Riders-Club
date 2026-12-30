@@ -136,6 +136,8 @@ export interface MediaPartner extends BaseItem {
 export interface AccessoryPartner extends MediaPartner {
   phone: string;
   instagram: string;
+  location: string;
+  locationUrl: string;
 }
 
 export interface NavItem {

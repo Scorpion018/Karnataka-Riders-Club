@@ -5,6 +5,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { isPublicImagePath } from './sanitize.js';
 import type { GoogleClient } from './google.js';
 import type { ImageResolver } from './transform.js';
 
@@ -138,7 +139,7 @@ export function createImageResolver(options: {
   return async (value, where) => {
     const v = value.trim();
     if (!v) return '';
-    if (v === '/logo.jpg') return v;
+    if (isPublicImagePath(v)) return v;
     if (v.startsWith('/uploads/')) {
       if (UPLOAD_PATH.test(v) && !v.includes('..')) return v;
       warnings.push(`${where}: "${v}" is not a valid /uploads path.`);
