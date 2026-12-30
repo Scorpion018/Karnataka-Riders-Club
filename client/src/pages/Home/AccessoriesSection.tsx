@@ -12,7 +12,7 @@ export function AccessoriesSection({ head, items }: { head: SectionHead; items: 
         </div>
         <Stagger className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:mt-14 lg:grid-cols-3 lg:gap-6">
           {items.map((item) => (
-            <StaggerItem key={item.id}>
+            <StaggerItem key={item.id} className={items.length === 1 ? 'lg:col-start-2' : undefined}>
               <AccessoriesPartnerCard item={item} />
             </StaggerItem>
           ))}

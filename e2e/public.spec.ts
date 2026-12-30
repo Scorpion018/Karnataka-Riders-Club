@@ -57,6 +57,7 @@ test.describe('public website', () => {
       const menu = page.getByRole('navigation', { name: 'Mobile navigation' });
       await expect(menu).toBeVisible();
       await expect(menu.getByRole('link', { name: /Join Community/ })).toBeVisible();
+      await expect(menu.getByRole('link').first()).toHaveCSS('font-size', width < 640 ? '20px' : '24px');
       await page.getByRole('button', { name: 'Close menu' }).click();
       await expect(menu).toBeHidden();
     }
@@ -136,6 +137,46 @@ test.describe('public website', () => {
       'https://www.instagram.com/bikebuddiestd/?hl=en',
     );
     await expect(card.getByRole('link', { name: 'Location for Bike Buddies' })).toHaveAttribute('href', 'https://maps.app.goo.gl/RGq7YrvbEC7P8pRs7');
+  });
+
+  test('desktop accessories partner is centered in its section', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'The centered single-card layout applies to desktop');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+
+    const section = page.locator('section[aria-labelledby="accessories-heading"]');
+    const card = section.locator('article');
+    await card.scrollIntoViewIfNeeded();
+    const [sectionBox, cardBox] = await Promise.all([section.boundingBox(), card.boundingBox()]);
+    expect(Math.abs((sectionBox?.x ?? 0) + (sectionBox?.width ?? 0) / 2 - ((cardBox?.x ?? 0) + (cardBox?.width ?? 0) / 2))).toBeLessThan(2);
+  });
+
+  test('join benefits show two compact cards per row on phones', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/join');
+
+    const firstHeading = page.getByRole('heading', { name: 'Group Rides Every Month' });
+    const secondHeading = page.getByRole('heading', { name: 'Safety Briefings' });
+    await expect(firstHeading).toBeVisible();
+    await expect(secondHeading).toBeVisible();
+    await firstHeading.scrollIntoViewIfNeeded();
+    const [first, second] = await Promise.all([
+      firstHeading.locator('xpath=..').boundingBox(),
+      secondHeading.locator('xpath=..').boundingBox(),
+    ]);
+    expect(Math.abs((first?.y ?? 0) - (second?.y ?? 0))).toBeLessThan(5);
+    expect(second?.x).toBeGreaterThan(first?.x ?? 0);
+  });
+
+  test('rules download links to the official KRC regulations PDF', async ({ page }) => {
+    await page.goto('/');
+
+    const downloadButton = page.locator('#rules').getByRole('link', { name: 'Download' });
+    await expect(downloadButton).toHaveAttribute('href', '/KRC_Official_Rules_Regulations_01_to_28.pdf');
+    const downloadPromise = page.waitForEvent('download');
+    await downloadButton.click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('KRC_Official_Rules_Regulations_01_to_28.pdf');
   });
 
   test('club stats show the supplied rider, ride and experience figures', async ({ page }) => {

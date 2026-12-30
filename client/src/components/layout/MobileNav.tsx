@@ -67,7 +67,7 @@ export function MobileNav({ open, onClose, nav, settings, pathname }: MobileNavP
                     <SmartLink
                       to={item.path}
                       className={cn(
-                        'group flex items-center justify-between py-4 font-display text-3xl tracking-wide uppercase transition-colors',
+                        'group flex items-center justify-between py-4 font-display text-xl tracking-wide uppercase transition-colors sm:text-2xl',
                         active ? 'text-brand' : 'hover:text-brand',
                       )}
                     >

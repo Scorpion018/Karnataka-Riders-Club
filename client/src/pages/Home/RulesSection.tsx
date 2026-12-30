@@ -10,6 +10,8 @@ import { rulesDownloadUrl } from '@/config/site';
 import type { RuleSection, Rules } from '@/types';
 import { cn } from '@/utils/format';
 
+const officialRulesPdf = '/KRC_Official_Rules_Regulations_01_to_28.pdf';
+
 function RuleItem({ rule, index, open, onToggle }: { rule: RuleSection; index: number; open: boolean; onToggle: () => void }) {
   const id = useId();
   return (
@@ -73,7 +75,7 @@ export function RulesSection({ rules }: { rules: Rules }) {
                     <ShieldCheck className="h-5 w-5 text-accent" /> Safety first
                   </span>
                   {rules.allowDownload && (
-                    <a href={rulesDownloadUrl(rules.image)} download className="btn btn-light btn-sm">
+                    <a href={rulesDownloadUrl(officialRulesPdf)} download className="btn btn-light btn-sm">
                       <Download className="h-4 w-4" /> Download
                     </a>
                   )}
@@ -95,7 +97,7 @@ export function RulesSection({ rules }: { rules: Rules }) {
       </div>
       {rules.image && (
         <Lightbox
-          images={[{ id: 'rules', src: rules.image, caption: rules.heading, downloadUrl: rules.allowDownload ? rulesDownloadUrl(rules.image) : undefined }]}
+          images={[{ id: 'rules', src: rules.image, caption: rules.heading, downloadUrl: rules.allowDownload ? rulesDownloadUrl(officialRulesPdf) : undefined }]}
           index={viewer}
           onClose={() => setViewer(null)}
           onIndexChange={setViewer}

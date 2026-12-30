@@ -56,17 +56,17 @@ export function JoinPage() {
         <section className="section bg-bg-soft">
           <div className="container-x">
             <SectionHeading eyebrow="Benefits" title="Why Join Us" />
-            <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <Stagger className="mt-14 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
               {data.benefits.map((benefit, i) => {
                 const Icon = ICONS[i % ICONS.length]!;
                 return (
                   <StaggerItem key={benefit.id}>
-                    <div className="group card card-hover h-full p-7">
-                      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-brand to-accent text-white shadow-lg shadow-brand/30 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-8deg]">
-                        <Icon className="h-7 w-7" />
+                    <div className="group card card-hover h-full p-4 sm:p-7">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-brand to-accent text-white shadow-lg shadow-brand/30 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-8deg] sm:h-14 sm:w-14">
+                        <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
                       </span>
-                      <h3 className="mt-6 font-heading text-lg font-semibold tracking-wide uppercase">{benefit.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">{benefit.description}</p>
+                      <h3 className="mt-4 font-heading text-sm font-semibold tracking-wide uppercase sm:mt-6 sm:text-lg">{benefit.title}</h3>
+                      <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">{benefit.description}</p>
                     </div>
                   </StaggerItem>
                 );
