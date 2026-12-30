@@ -150,11 +150,18 @@ export interface Settings {
   contact: { phone: string; email: string; whatsapp: string; address: string };
   social: { instagram: string; youtube: string; whatsapp: string; facebook: string };
   nav: NavItem[];
-  clubCard: { title: string; text: string; image: string };
+  clubCard: {
+    title: string;
+    text: string;
+    image: string;
+    sinceLabel: string;
+    yearsText: string;
+    joinLabel: string;
+    joinUrl: string;
+  };
   footer: { about: string; copyright: string; privacyHtml: string; termsHtml: string };
   seo: { title: string; description: string; ogImage: string };
   pageImages: Record<'rides' | 'members' | 'photos' | 'achievements' | 'goodies' | 'partners' | 'legal', string>;
-  showSampleNotice: boolean;
   galleryDownloads: boolean;
 }
 
@@ -186,7 +193,7 @@ export interface Banner {
   enabled: boolean;
 }
 
-export type ContactType = 'whatsapp' | 'youtube' | 'instagram' | 'phone' | 'custom';
+export type ContactType = 'whatsapp' | 'youtube' | 'instagram' | 'facebook' | 'phone' | 'custom';
 
 export interface ContactCardData {
   id: string;
@@ -218,7 +225,7 @@ export interface Homepage {
   leadership: SectionHead;
   birthdays: SectionHead;
   activeMembers: SectionHead & { entries: { id: string; memberId: string; enabled: boolean }[] };
-  contact: SectionHead & { cards: ContactCardData[] };
+  contact: SectionHead & { eyebrow: string; cards: ContactCardData[] };
   why: {
     enabled: boolean;
     heading: string;

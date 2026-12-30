@@ -28,6 +28,7 @@ export function isPhone(value: string): boolean {
 
 export function isMediaUrl(value: string): boolean {
   if (!value) return true;
+  if (value === '/logo.jpg') return true;
   if (value.startsWith('/uploads/')) {
     return /^\/uploads\/[A-Za-z0-9/_.-]+$/.test(value) && !value.includes('..');
   }

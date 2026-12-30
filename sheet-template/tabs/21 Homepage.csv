@@ -10,6 +10,7 @@ activeMembers.enabled,Yes,Show selected members from the Top 10 Active Members t
 activeMembers.heading,TOP 10 ACTIVE MEMBERS,Heading.
 activeMembers.subtitle,"The riders who keep showing up for the journey. (Sample selection; edit the Top 10 Active Members tab.)",Subtitle.
 contact.enabled,Yes,"Show the ""Stay connected"" section."
+contact.eyebrow,Connect,Small label above the heading.
 contact.heading,STAY CONNECTED,Heading.
 contact.subtitle,"Join the conversation, watch our ride films and reach out to the team.",Subtitle.
 why.enabled,Yes,"Show the ""Why ride with us?"" section."

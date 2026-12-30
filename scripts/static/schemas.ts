@@ -208,7 +208,7 @@ export const settingsSchema = z.object({
   shortName: text(20, 'KRC'),
   tagline: text(160),
   description: text(600),
-  logo: mediaUrl,
+  logo: mediaUrl.default('/logo.jpg'),
   foundingYear: z.number().int().min(1900).max(2100).default(2015),
   contact: z
     .object({ phone, email, whatsapp: safeUrl, address: text(300) })
@@ -217,7 +217,17 @@ export const settingsSchema = z.object({
     .object({ instagram: safeUrl, youtube: safeUrl, whatsapp: safeUrl, facebook: safeUrl })
     .prefault({}),
   nav: z.array(navItem).max(20).default([]),
-  clubCard: z.object({ title: text(80), text: text(300), image: mediaUrl }).prefault({}),
+  clubCard: z
+    .object({
+      title: text(80),
+      text: text(300),
+      image: mediaUrl,
+      sinceLabel: text(40, 'Since'),
+      yearsText: text(120, '{years}+ years riding'),
+      joinLabel: text(40, 'Join Us'),
+      joinUrl: safeUrl.default('/join'),
+    })
+    .prefault({}),
   footer: z
     .object({ about: text(600), copyright: text(200), privacyHtml: richText, termsHtml: richText })
     .prefault({}),
@@ -233,7 +243,6 @@ export const settingsSchema = z.object({
       legal: mediaUrl,
     })
     .prefault({}),
-  showSampleNotice: flag(true),
   galleryDownloads: flag(true),
 });
 
@@ -267,7 +276,7 @@ const banner = z.object({
 
 const contactCard = z.object({
   id: subId,
-  type: z.enum(['whatsapp', 'youtube', 'instagram', 'phone', 'custom']).default('custom'),
+  type: z.enum(['whatsapp', 'youtube', 'instagram', 'facebook', 'phone', 'custom']).default('custom'),
   title: text(80),
   description: text(240),
   url: z
@@ -308,7 +317,7 @@ export const homepageSchema = z.object({
       entries: z.array(z.object({ id: subId, memberId: required('Member ID', 40), enabled: flag(true) })).max(100).default([]),
     })
     .prefault({}),
-  contact: z.object({ ...sectionHead, cards: z.array(contactCard).max(12).default([]) }).prefault({}),
+  contact: z.object({ ...sectionHead, eyebrow: text(80, 'Connect'), cards: z.array(contactCard).max(12).default([]) }).prefault({}),
   why: z
     .object({
       enabled: flag(true),

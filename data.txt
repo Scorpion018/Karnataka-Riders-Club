@@ -2099,24 +2099,6 @@ function SampleNotice() {
       role="note"
     >
       <Info className="h-4 w-4 shrink-0 text-accent" />
-      <p className="flex-1">
-        <strong className="text-fg">Demo content:</strong> names, rides, statistics and partners shown are samples, not verified club facts.
-      </p>
-      <button
-        type="button"
-        onClick={() => {
-          setDismissed(true);
-          try {
-            sessionStorage.setItem('krc-sample-notice', '1');
-          } catch {
-            // Ignore storage errors.
-          }
-        }}
-        className="rounded-full p-1 transition hover:bg-surface-2 hover:text-fg"
-        aria-label="Dismiss demo content notice"
-      >
-        <X className="h-4 w-4" />
-      </button>
     </motion.div>
   );
 }

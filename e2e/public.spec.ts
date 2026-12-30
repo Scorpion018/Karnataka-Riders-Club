@@ -35,6 +35,61 @@ test.describe('public website', () => {
     await expect.poll(current).toBe(total);
   });
 
+  test('phone and tablet headers open the menu and show club information', async ({ page }) => {
+    await page.goto('/');
+    for (const width of [320, 390, 768]) {
+      await page.setViewportSize({ width, height: 844 });
+      const aboutButton = page.getByRole('button', { name: 'About the club' });
+      await expect(aboutButton).toBeVisible();
+      await aboutButton.click();
+      const dialog = page.getByRole('dialog', { name: 'Club information' });
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator('.relative.z-10').first()).toHaveCSS('z-index', '10');
+      await expect(dialog).toContainText('Since 2015');
+      await expect(dialog).toContainText(`${new Date().getFullYear() - 2015}+ years riding`);
+      await expect(dialog.getByRole('link', { name: 'Join Us' })).toHaveAttribute('href', '/join');
+      const dialogBounds = await dialog.boundingBox();
+      expect(dialogBounds?.x).toBeGreaterThanOrEqual(0);
+      expect((dialogBounds?.x ?? 0) + (dialogBounds?.width ?? 0)).toBeLessThanOrEqual(width);
+      await aboutButton.click();
+
+      await page.getByRole('button', { name: 'Open menu' }).click();
+      const menu = page.getByRole('navigation', { name: 'Mobile navigation' });
+      await expect(menu).toBeVisible();
+      await expect(menu.getByRole('link', { name: /Join Community/ })).toBeVisible();
+      await page.getByRole('button', { name: 'Close menu' }).click();
+      await expect(menu).toBeHidden();
+    }
+  });
+
+  test('Facebook contact card uses the editable club Facebook link', async ({ page }) => {
+    const settingsResponse = await page.request.get('/data/settings.json');
+    const settings = (await settingsResponse.json()) as { data: { social: { facebook: string } } };
+    expect(settings.data.social.facebook).toBeTruthy();
+    await page.goto('/');
+    const heading = page.getByRole('heading', { name: 'STAY CONNECTED' });
+    await heading.scrollIntoViewIfNeeded();
+    const facebookLink = page.getByRole('link', { name: /Facebook — Follow on Facebook/ });
+    await expect(facebookLink).toBeVisible();
+    await expect(facebookLink).toHaveAttribute('href', settings.data.social.facebook);
+  });
+
+  test('contact cards stay compact on phones and pair Facebook with YouTube on desktop', async ({ page }) => {
+    await page.goto('/');
+    const heading = page.getByRole('heading', { name: 'STAY CONNECTED' });
+    const whatsapp = page.getByRole('link', { name: /WhatsApp Community — Join on WhatsApp/ });
+    const youtube = page.getByRole('link', { name: /YouTube Channel — Watch on YouTube/ });
+    const facebook = page.getByRole('link', { name: /Facebook — Follow on Facebook/ });
+
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await heading.scrollIntoViewIfNeeded();
+      const [whatsappBox, youtubeBox, facebookBox] = await Promise.all([whatsapp.boundingBox(), youtube.boundingBox(), facebook.boundingBox()]);
+      expect(whatsappBox?.width).toBeGreaterThan(youtubeBox?.width ?? 0);
+      expect(Math.abs((youtubeBox?.y ?? 0) - (facebookBox?.y ?? 0))).toBeLessThan(10);
+    }
+  });
+
   test('theme toggle switches dark and light mode and persists', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/');

@@ -404,12 +404,12 @@ export const TABS: TabSpec[] = [
     doc: 'homepage',
     path: 'contact.cards',
     columns: [
-      col('Type', 'type', 'enum', 'whatsapp, youtube, instagram, phone or custom.', {
-        values: { whatsapp: 'whatsapp', youtube: 'youtube', instagram: 'instagram', phone: 'phone', custom: 'custom' },
+      col('Type', 'type', 'enum', 'whatsapp, youtube, instagram, facebook, phone or custom.', {
+        values: { whatsapp: 'whatsapp', youtube: 'youtube', instagram: 'instagram', facebook: 'facebook', phone: 'phone', custom: 'custom' },
       }),
       col('Title', 'title', 'text', 'Card title.'),
       col('Description', 'description', 'text', 'Card text.'),
-      col('Link or Phone', 'url', 'text', 'https:// link or a phone number.'),
+      col('Link or Phone', 'url', 'text', 'https:// link or a phone number. For Facebook cards, leave blank to use Settings > social.facebook.'),
       col('Image', 'image', 'image', IMAGE_NOTE),
       col('Size', 'size', 'enum', 'large, wide, tall or small.', {
         values: { large: 'large', wide: 'wide', tall: 'tall', small: 'small' },
@@ -490,6 +490,10 @@ export const TABS: TabSpec[] = [
       { path: 'clubCard.title', type: 'text', note: 'Title of the club card in the header.' },
       { path: 'clubCard.text', type: 'long', note: 'Text of the club card.' },
       { path: 'clubCard.image', type: 'image', note: IMAGE_NOTE },
+      { path: 'clubCard.sinceLabel', type: 'text', note: 'Text before the founding year in the header club card.' },
+      { path: 'clubCard.yearsText', type: 'text', note: 'Years-riding label. Use {years} where the calculated year count should appear.' },
+      { path: 'clubCard.joinLabel', type: 'text', note: 'Join button label in the header club card.' },
+      { path: 'clubCard.joinUrl', type: 'text', note: 'Join button path (such as /join) or https:// link.' },
       { path: 'pageImages.rides', type: 'image', note: 'Header image of the Rides page.' },
       { path: 'pageImages.members', type: 'image', note: 'Header image of the Members page.' },
       { path: 'pageImages.photos', type: 'image', note: 'Header image of the Photos page.' },
@@ -504,7 +508,6 @@ export const TABS: TabSpec[] = [
       { path: 'seo.title', type: 'text', note: 'Browser tab / Google title.' },
       { path: 'seo.description', type: 'long', note: 'Google search description.' },
       { path: 'seo.ogImage', type: 'image', note: 'Image shown when the site is shared on WhatsApp etc.' },
-      { path: 'showSampleNotice', type: 'bool', note: 'Yes shows the "sample content" notice. Set to No once real content is in.' },
       { path: 'galleryDownloads', type: 'bool', note: 'Yes lets visitors download gallery photos.' },
     ],
   },
@@ -525,6 +528,7 @@ export const TABS: TabSpec[] = [
       { path: 'activeMembers.heading', type: 'text', note: 'Heading for active members.' },
       { path: 'activeMembers.subtitle', type: 'long', note: 'Subtitle for active members.' },
       { path: 'contact.enabled', type: 'bool', note: 'Show the "Stay connected" section.' },
+      { path: 'contact.eyebrow', type: 'text', note: 'Small label above the contact section heading.' },
       { path: 'contact.heading', type: 'text', note: 'Heading.' },
       { path: 'contact.subtitle', type: 'long', note: 'Subtitle.' },
       { path: 'why.enabled', type: 'bool', note: 'Show the "Why ride with us?" section.' },

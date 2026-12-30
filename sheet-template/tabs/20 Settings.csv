@@ -3,7 +3,7 @@ siteName,Karnataka Riders Club,Club name.
 shortName,KRC,"Short name, e.g. KRC."
 tagline,Ride Together. Ride Safe. Ride Karnataka.,Tagline under the logo.
 description,"A community of motorcycle enthusiasts exploring the roads, ghats and coastlines of Karnataka together — with safety, brotherhood and adventure at the heart of every ride.",Short description of the club.
-logo,,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+logo,/logo.jpg,Main club logo used in the header, footer, and site icon.
 foundingYear,2015,Year the club started.
 contact.phone,+91 90000 00000,Public contact phone.
 contact.email,hello@example.com,Public contact email.
@@ -12,10 +12,14 @@ contact.address,"Bengaluru, Karnataka, India (sample address)",Address or area.
 social.instagram,https://www.instagram.com/,Instagram link.
 social.youtube,https://www.youtube.com/,YouTube channel link.
 social.whatsapp,https://chat.whatsapp.com/,WhatsApp link.
-social.facebook,,Facebook link.
+social.facebook,https://www.facebook.com/p/Karnataka-RidersClub-61575102757146/,Facebook link.
 clubCard.title,Karnataka Riders Club,Title of the club card in the header.
 clubCard.text,"Group rides, touring adventures and a riding family across Karnataka.",Text of the club card.
 clubCard.image,,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
+clubCard.sinceLabel,Since,Text before the founding year in the header club card.
+clubCard.yearsText,{years}+ years riding,"Years-riding label. Keep {years} where the calculated number should appear."
+clubCard.joinLabel,Join Us,Join button label in the header club card.
+clubCard.joinUrl,/join,Join button path (such as /join) or https:// link.
 pageImages.rides,/uploads/samples/scene-11.jpg,Header image of the Rides page.
 pageImages.members,/uploads/samples/scene-07.jpg,Header image of the Members page.
 pageImages.photos,/uploads/samples/scene-13.jpg,Header image of the Photos page.
@@ -57,6 +61,5 @@ Merchandise and partner links lead to external websites. Purchases are handled e
 Photos are shared for community purposes. Please contact the club to request removal of an image.","Terms & conditions page. Plain text. Blank line = new paragraph, ""## "" = heading, ""- "" = bullet, **bold**, *italic*, [link text](https://...)."
 seo.title,Karnataka Riders Club — Motorcycle Riding Community,Browser tab / Google title.
 seo.description,"Join Karnataka Riders Club for group rides, touring adventures, riding events and a passionate motorcycle community across Karnataka.",Google search description.
-seo.ogImage,/uploads/samples/scene-01.jpg,Image shown when the site is shared on WhatsApp etc.
-showSampleNotice,Yes,"Yes shows the ""sample content"" notice. Set to No once real content is in."
+seo.ogImage,/logo.jpg,Image shown when the site is shared on WhatsApp etc.
 galleryDownloads,Yes,Yes lets visitors download gallery photos.

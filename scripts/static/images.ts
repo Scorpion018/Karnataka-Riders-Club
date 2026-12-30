@@ -138,6 +138,7 @@ export function createImageResolver(options: {
   return async (value, where) => {
     const v = value.trim();
     if (!v) return '';
+    if (v === '/logo.jpg') return v;
     if (v.startsWith('/uploads/')) {
       if (UPLOAD_PATH.test(v) && !v.includes('..')) return v;
       warnings.push(`${where}: "${v}" is not a valid /uploads path.`);

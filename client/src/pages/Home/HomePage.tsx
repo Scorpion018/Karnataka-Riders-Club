@@ -53,7 +53,7 @@ export function HomePage() {
       {h.birthdays.enabled && <BirthdaysSection head={h.birthdays} members={data.birthdays} />}
       {h.leadership.enabled && data.leadership.length > 0 && <LeadershipSection head={h.leadership} leaders={data.leadership} />}
       {h.activeMembers.enabled && data.activeMembers.length > 0 && <ActiveMembersSection head={h.activeMembers} members={data.activeMembers} />}
-      {h.contact.enabled && h.contact.cards.length > 0 && <ContactCardsSection contact={h.contact} />}
+      {h.contact.enabled && h.contact.cards.length > 0 && <ContactCardsSection contact={h.contact} facebookUrl={settings.social.facebook} />}
       {h.why.enabled && <WhyChooseSection why={h.why} />}
       {h.stats.enabled && <StatsSection head={h.stats} isDemo={h.stats.isDemo} stats={data.stats} />}
       {h.gallery.enabled && data.gallery.length > 0 && <GallerySection head={h.gallery} photos={data.gallery} downloads={settings.galleryDownloads} />}

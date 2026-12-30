@@ -160,10 +160,10 @@ Banners,,Homepage promotional banners (up to 6).
 ,Button Link,Site path or https:// link.
 ,Show,Yes or No. Blank = Yes.
 Contact Cards,,"Homepage ""Stay connected"" cards."
-,Type,"whatsapp, youtube, instagram, phone or custom."
+,Type,"whatsapp, youtube, instagram, facebook, phone or custom."
 ,Title,Card title.
 ,Description,Card text.
-,Link or Phone,https:// link or a phone number.
+,Link or Phone,"https:// link or a phone number. Facebook cards use Settings > social.facebook when blank."
 ,Image,"Google Drive link (form uploads work), an https:// image link, or a /uploads/... path."
 ,Size,"large, wide, tall or small."
 ,Show,Yes or No. Blank = Yes.
