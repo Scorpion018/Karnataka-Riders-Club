@@ -32,7 +32,7 @@ export function SectionHeading({ eyebrow, title, subtitle, align = 'center', lig
         </motion.p>
       )}
       <Heading
-        className={cn('display mt-3 text-5xl sm:text-6xl lg:text-7xl', light ? 'text-white' : 'text-fg')}
+        className={cn('display mt-2 text-4xl sm:mt-3 sm:text-6xl lg:text-7xl', light ? 'text-white' : 'text-fg')}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: '-60px' }}
@@ -53,7 +53,7 @@ export function SectionHeading({ eyebrow, title, subtitle, align = 'center', lig
       </Heading>
       {subtitle && (
         <motion.p
-          className={cn('mt-4 text-base leading-relaxed sm:text-lg', light ? 'text-white/75' : 'text-muted')}
+          className={cn('mt-3 text-sm leading-relaxed sm:mt-4 sm:text-lg', light ? 'text-white/75' : 'text-muted')}
           initial={reduce ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}

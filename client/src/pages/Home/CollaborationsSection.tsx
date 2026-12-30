@@ -45,7 +45,7 @@ export function CollaborationsSection({ head, items }: { head: SectionHead; item
           slidesPerView={1.05}
           keyboard={{ enabled: true }}
           breakpoints={{ 640: { slidesPerView: 1.6 }, 900: { slidesPerView: 2 }, 1200: { slidesPerView: 3 } }}
-          className="mt-12 !overflow-visible"
+          className="mt-8 !overflow-visible sm:mt-12"
         >
           {items.map((item) => (
             <SwiperSlide key={item.id} className="!h-auto">

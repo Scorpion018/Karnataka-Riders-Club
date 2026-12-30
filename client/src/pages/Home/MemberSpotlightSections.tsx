@@ -51,7 +51,7 @@ export function BirthdaysSection({ head, members }: { head: SectionHead; members
             subtitle={head.subtitle}
           />
         </div>
-        <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Stagger className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:mt-14 lg:grid-cols-4 lg:gap-6">
           {birthdays.map((member) => (
             <StaggerItem key={member.id}>
               <LeaderCard
@@ -78,7 +78,7 @@ export function ActiveMembersSection({ head, members }: { head: SectionHead; mem
         <div id="active-members-heading">
           <SectionHeading eyebrow="Our Riding Family" title={head.heading || 'TOP 10 ACTIVE MEMBERS'} subtitle={head.subtitle} />
         </div>
-        <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Stagger className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:mt-14 lg:grid-cols-4 lg:gap-6">
           {members.map((member) => (
             <StaggerItem key={member.id}>
               <LeaderCard leader={memberAsLeader(member, member.designation)} />

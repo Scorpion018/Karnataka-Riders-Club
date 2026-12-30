@@ -32,7 +32,7 @@ export function HeroCarousel({ slides, autoplayMs, siteName, tagline }: HeroCaro
 
   return (
     <section
-      className="relative h-[100svh] max-h-[1100px] min-h-[600px] overflow-hidden bg-ink text-white"
+      className="relative h-[75svh] max-h-[1100px] min-h-[480px] overflow-hidden bg-ink text-white sm:h-[100svh] sm:min-h-[600px]"
       aria-roledescription="carousel"
       aria-label="Featured highlights"
       onMouseEnter={() => {

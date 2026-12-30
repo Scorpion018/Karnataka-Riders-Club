@@ -90,6 +90,24 @@ test.describe('public website', () => {
     }
   });
 
+  test('phone homepage places leadership before birthday cards', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    const leadershipSection = page.locator('section[aria-labelledby="leadership-heading"]');
+    await expect(leadershipSection).toHaveCount(1);
+
+    const birthdaySection = page.locator('section[aria-labelledby="birthdays-heading"]');
+    if ((await birthdaySection.count()) > 0) {
+      const leadershipBox = await leadershipSection.boundingBox();
+      const birthdayBox = await birthdaySection.boundingBox();
+      expect(leadershipBox?.y).toBeLessThan(birthdayBox?.y ?? 0);
+
+      const birthdayCards = birthdaySection.locator('.card-hover');
+      expect(await birthdayCards.count()).toBeGreaterThan(0);
+    }
+  });
+
   test('theme toggle switches dark and light mode and persists', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/');

@@ -50,8 +50,8 @@ export function HomePage() {
       <HeroCarousel slides={h.hero.slides} autoplayMs={h.hero.autoplayMs} siteName={settings.siteName} tagline={settings.tagline} />
       <div id="home-content" />
       {h.banners.length > 0 && <BannersSection banners={h.banners} />}
-      {h.birthdays.enabled && <BirthdaysSection head={h.birthdays} members={data.birthdays} />}
       {h.leadership.enabled && data.leadership.length > 0 && <LeadershipSection head={h.leadership} leaders={data.leadership} />}
+      {h.birthdays.enabled && <BirthdaysSection head={h.birthdays} members={data.birthdays} />}
       {h.activeMembers.enabled && data.activeMembers.length > 0 && <ActiveMembersSection head={h.activeMembers} members={data.activeMembers} />}
       {h.contact.enabled && h.contact.cards.length > 0 && <ContactCardsSection contact={h.contact} facebookUrl={settings.social.facebook} />}
       {h.why.enabled && <WhyChooseSection why={h.why} />}

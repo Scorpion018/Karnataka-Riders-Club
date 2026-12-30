@@ -20,20 +20,20 @@ export function StatsSection({ head, isDemo, stats }: { head: SectionHead; isDem
             <SectionHeading eyebrow="By The Numbers" title={head.heading} subtitle={head.subtitle} />
           </div>
         )}
-        <Stagger className="mt-14 grid gap-6 sm:grid-cols-3">
+        <Stagger className="mt-8 grid grid-cols-3 gap-2 sm:mt-10 sm:gap-4 lg:mt-14 lg:gap-6">
           {ITEMS.map(({ key, Icon }) => {
             const stat = stats[key];
             return (
               <StaggerItem key={key}>
-                <div className="group card card-hover relative h-full overflow-hidden p-8 text-center sm:p-10">
+                <div className="group card card-hover relative h-full overflow-hidden p-3 text-center sm:p-6 lg:p-10">
                   <span className="pointer-events-none absolute -bottom-16 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-brand/15 blur-3xl transition-all duration-700 group-hover:bg-brand/30" />
-                  <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-brand/30 bg-brand/10 text-brand transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
-                    <Icon className="h-8 w-8" />
+                  <span className="relative mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 sm:h-14 sm:w-14 sm:rounded-2xl lg:h-16 lg:w-16">
+                    <Icon className="h-5 w-5 sm:h-7 sm:w-7 lg:h-8 lg:w-8" />
                   </span>
-                  <p className="relative mt-6 font-display text-7xl leading-none sm:text-8xl">
+                  <p className="relative mt-4 font-display text-4xl leading-none sm:mt-5 sm:text-6xl lg:mt-6 lg:text-8xl">
                     <CountUp value={stat.value} suffix={stat.suffix} className="text-gradient" />
                   </p>
-                  <p className="relative mt-3 font-heading text-sm tracking-[0.3em] text-muted uppercase">{stat.label}</p>
+                  <p className="relative mt-2 font-heading text-[9px] tracking-[0.08em] text-muted uppercase sm:mt-3 sm:text-xs sm:tracking-[0.2em] lg:text-sm lg:tracking-[0.3em]">{stat.label}</p>
                   {isDemo && stat.mode === 'manual' && (
                     <span className="relative mt-4 inline-flex rounded-full border border-dashed border-accent/50 px-3 py-0.5 text-[10px] tracking-widest text-accent uppercase">
                       Demo value
@@ -45,7 +45,7 @@ export function StatsSection({ head, isDemo, stats }: { head: SectionHead; isDem
           })}
         </Stagger>
         {isDemo && (
-          <p className="mt-8 flex items-center justify-center gap-2 text-center text-xs text-muted">
+          <p className="mt-5 flex items-center justify-center gap-2 text-center text-[10px] text-muted sm:mt-8 sm:text-xs">
             <Info className="h-4 w-4 text-accent" /> Demonstration figures — administrators can enter real values or calculate them automatically.
           </p>
         )}

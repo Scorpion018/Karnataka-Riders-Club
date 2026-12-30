@@ -43,7 +43,7 @@ export function GalleryCarousel({ photos, continuous, onOpen }: GalleryCarouselP
         data-testid="gallery-carousel"
       >
         {photos.map((photo, index) => (
-          <SwiperSlide key={photo.id} className="!w-[250px] sm:!w-[320px] lg:!w-[380px]">
+          <SwiperSlide key={photo.id} className="!w-[220px] sm:!w-[320px] lg:!w-[380px]">
             <button
               type="button"
               onClick={() => onOpen(index)}
@@ -56,7 +56,7 @@ export function GalleryCarousel({ photos, continuous, onOpen }: GalleryCarouselP
                 <Maximize2 className="h-4 w-4" />
               </span>
               {photo.caption && (
-                <span className="absolute inset-x-0 bottom-0 translate-y-2 p-5 text-left font-heading text-sm tracking-wide text-white uppercase transition-transform duration-500 group-hover:translate-y-0">
+                <span className="absolute inset-x-0 bottom-0 translate-y-2 p-3 text-left font-heading text-sm tracking-wide text-white uppercase transition-transform duration-500 group-hover:translate-y-0 sm:p-5">
                   {photo.caption}
                 </span>
               )}
