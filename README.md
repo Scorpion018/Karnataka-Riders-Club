@@ -33,11 +33,11 @@ You edit ────┘
 - Open [Google Cloud Console](https://console.cloud.google.com/) and create a project (free; no billing needed for these APIs).
 - Enable **Google Sheets API** and **Google Drive API** under *APIs & Services > Library*.
 - Under *IAM & Admin > Service Accounts*, create a service account, then *Keys > Add key > JSON*. A `.json` key file downloads. Keep it secret and never commit it.
-- Share the Google Sheet with the service account's email (it ends in `iam.gserviceaccount.com`) as **Viewer**.
+- Share the Google Sheet with the service account's email (it ends in `iam.gserviceaccount.com`) as **Viewer**.d
 - If you use Google Forms with file uploads, also share the Form's upload folder in Google Drive with the same email (Viewer).
 
 **4. Configure Cloudflare Workers.**
-- The workflow deploys the static site to the existing Worker `karnataka-riders-club` at `https://karnataka-riders-club.vishugowda2017.workers.dev`. Its name and static asset settings are in [wrangler.jsonc](./wrangler.jsonc).
+- The workflow deploys the static site to the existing Worker `karnataka-riders-club` at `https://karnataka-riders-club.krc24.workers.dev`. Its name and static asset settings are in [wrangler.jsonc](./wrangler.jsonc).
 - Create an API token using Cloudflare's **Edit Cloudflare Workers** template, scoped to the account that owns this Worker.
 - Copy that account's **Account ID** from the Cloudflare dashboard.
 - This workflow replaces the deployment currently served by that Worker with this project's static website.
@@ -58,7 +58,7 @@ You edit ────┘
 
 The same contact/social variables can be set in the local `.env` file. Non-empty environment values override the matching Settings tab values across the site; blanks fall back to the sheet. Scheduled builds detect changes to these variables and publish the update on the next check.
 
-**6. Publish.** Open the *Actions* tab, choose **Deploy website** and press **Run workflow**. The site is live at `https://karnataka-riders-club.vishugowda2017.workers.dev`.
+**6. Publish.** Open the *Actions* tab, choose **Deploy website** and press **Run workflow**. The site is live at `https://karnataka-riders-club.krc24.workers.dev`.
 
 **7. Optional: a "Publish now" button inside the sheet.** Follow the instructions at the top of `sheet-template/publish-button.gs`. It adds a **Website > Publish now** menu and can publish automatically after every Form submission.
 
